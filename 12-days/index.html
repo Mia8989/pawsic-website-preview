@@ -87,6 +87,11 @@ a.video{text-decoration:none}
 .g .ctas{margin-top:0;gap:16px 24px}
 .g .link{color:var(--indigo)}
 .reg{display:grid;gap:12px;margin-top:8px}
+.files{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.file{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 16px;border:1px solid #DCE3EB;border-radius:var(--r-md);background:#F7FAFC;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.file b{color:var(--indigo);white-space:nowrap;font-size:14px}
+.file:hover{border-color:var(--gold);background:#fff}
+.file:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .reg .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .reg label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--soft)}
 .reg input,.reg select{font:16px var(--sans);color:var(--ink);background:#F7FAFC;border:1px solid #DCE3EB;border-radius:var(--r-sm);padding:12px;min-width:0}
@@ -162,30 +167,30 @@ const LIB = 'https://memberships.pawsic.org/project/pawsic_library/';
 const IMG = { mf:'img/michael-fragala.jpg', cm:'img/catherine-milne.jpg', jm:'img/jeanine-maguire.jpg', se:'img/suzie-ehmann.jpg', dk:'img/diane-krasner.jpg',
   sw:'img/stephanie-woelfel.jpg', mm:'img/mary-martin.jpg', jb:'img/jennifer-bierhup.jpg' };
 const DAYS = [
-  {d:1, date:'2026-12-01', deliver:'https://pawsic.org/', type:'Welcome', title:'Welcome to the 12 Days of PAWSIC', short:'Welcome to PAWSIC', who:'Jeanine Maguire', photo:IMG.jm,
-   blurb:'Jeanine opens the calendar: who PAWSIC is, who we serve across post-acute care, and the eleven gifts still to come.', url:'https://pawsic.org/', cta:'Visit PAWSIC'},
+  {d:1, date:'2026-12-01', deliver:'https://pawsic.org/mobile-wound-group-checklist/download/', type:'Welcome gift', title:'Welcome to the 12 Days of PAWSIC', short:'Welcome to PAWSIC', who:'Jeanine Maguire', photo:IMG.jm,
+   blurb:'Jeanine opens the calendar, and your first gift is ready: the PAWSIC Mobile Wound Group Checklist, a free tool for choosing and reviewing the wound care teams that serve your patients.', url:'https://pawsic.org/mobile-wound-group-checklist/download/', files:[['Core Standards checklist','/mobile-wound-group-checklist/files/PAWSIC-MWG-Checklist-2026-Core-Standards.pdf'],['Skilled nursing add-on','/mobile-wound-group-checklist/files/PAWSIC-MWG-Checklist-2026-SNF-Add-On.pdf'],['Home health add-on','/mobile-wound-group-checklist/files/PAWSIC-MWG-Checklist-2026-HHA-Add-On.pdf'],['Assisted living add-on','/mobile-wound-group-checklist/files/PAWSIC-MWG-Checklist-2026-ALF-IL-Add-On.pdf']]},
   {d:2, date:'2026-12-02', deliver:'https://pawsic.org/mobile-wound-group-checklist/download/', type:'Resource', title:'Mobile Wound Group Checklist', short:'Wound checklist', who:'Pamela Scarborough', mono:'PS',
-   blurb:'A ready-to-use checklist for mobile wound care teams, introduced by the clinician who built it.', url:LIB},
+   blurb:'A ready-to-use checklist for mobile wound care teams, introduced by the clinician who built it.', url:'https://pawsic.org/mobile-wound-group-checklist/download/', files:[['Core Standards checklist','/mobile-wound-group-checklist/files/PAWSIC-MWG-Checklist-2026-Core-Standards.pdf'],['Skilled nursing add-on','/mobile-wound-group-checklist/files/PAWSIC-MWG-Checklist-2026-SNF-Add-On.pdf'],['Home health add-on','/mobile-wound-group-checklist/files/PAWSIC-MWG-Checklist-2026-HHA-Add-On.pdf'],['Assisted living add-on','/mobile-wound-group-checklist/files/PAWSIC-MWG-Checklist-2026-ALF-IL-Add-On.pdf']]},
   {d:3, date:'2026-12-03', deliver:'https://pawsic.org/lymphatic-health-lymphedema/watch/', type:'Webinar', title:'Lymphatic Health: Why Recognizing and Treating Lymphedema Matters', short:'Lymphedema', who:'Suzie Ehmann', photo:IMG.se,
    blurb:'A full on-demand webinar on why lymphedema deserves attention in post-acute care.', url:'https://memberships.pawsic.org/lymphatic-healthwhy-recognizing-and-treating-lymphedema-matters/'},
   {d:4, date:'2026-12-04', deliver:null, type:'Patient voice', title:'The Patient Voice', short:'Patient Voice', who:'PAWSIC', photo:null, mono:'P',
    blurb:'Wound care seen through the patient\u2019s eyes: what people living with wounds want every clinician to know.', url:LIB},
   {d:5, date:'2026-12-07', deliver:'https://pawsic.org/12-days?day=5', type:'Webinar', title:'Rehab’s Role in the DFU Journey', short:'Rehab and DFU', who:'Stephanie Woelfel', photo:IMG.sw,
    blurb:'How physical and occupational therapists support patients through the diabetic foot ulcer journey.', url:'https://memberships.pawsic.org/rehabs-role-in-dfu-journey/'},
-  {d:6, date:'2026-12-08', deliver:'https://pawsic.org/12-days?day=6', type:'Tool + webinar', title:'Martin-WISE Health Literacy Tool', short:'Martin-WISE', who:'Mary Martin', photo:IMG.mm,
-   blurb:'A health literacy tool for clearer wound care conversations with patients and families, plus Mary\u2019s full webinar, Wound Literacy and Patient Education.', url:LIB, tool:LIB, cta:'Get the Martin-WISE tool'},
+  {d:6, date:'2026-12-08', deliver:'https://pawsic.org/12-days/gifts/Martin-WISE-Health-Literacy-Tool.pdf', type:'Tool + webinar', title:'Martin-WISE Health Literacy Tool', short:'Martin-WISE', who:'Mary Martin', photo:IMG.mm,
+   blurb:'A health literacy tool for clearer wound care conversations with patients and families, plus Mary\u2019s full webinar, Wound Literacy and Patient Education.', url:'https://pawsic.org/12-days/gifts/Martin-WISE-Health-Literacy-Tool.pdf', files:[['Martin-WISE Health Literacy Tool','gifts/Martin-WISE-Health-Literacy-Tool.pdf']]},
   {d:7, date:'2026-12-09', deliver:'https://pawsic.org/12-days?day=7', type:'Webinar', title:'Beyond the Mattress', short:'Beyond the Mattress', who:'Michael Fragala', photo:IMG.mf,
    blurb:'An on-demand webinar on support surfaces and what to consider beyond the mattress itself.', url:LIB},
   {d:8, date:'2026-12-10', deliver:'https://pawsic.org/podcast', type:'Podcast', title:'Healing by Design, the PAWSIC podcast', short:'Healing by Design', who:'Jennifer Bierhup', photo:IMG.jb,
    blurb:'Conversations with the people shaping wound care and skin health in post-acute settings.', url:'https://pawsic.org/podcast', cta:'Listen now'},
   {d:9, date:'2026-12-11', deliver:'https://pawsic.org/12-days?day=9', type:'Webinar', title:'Pyoderma for Post-Acute Care', short:'Pyoderma', who:'Dr. Jayesh Shah and Catherine Milne', photo:IMG.cm,
    blurb:'An on-demand webinar on pyoderma, built for post-acute teams.', url:'https://memberships.pawsic.org/pyoderma-for-post-acute-care/'},
-  {d:10, date:'2026-12-14', deliver:null, type:'E-book', title:'Skin Changes At Life\u2019s End (SCALE)', short:'E-book, Ch. 23', who:'Dr. Diane L. Krasner', photo:IMG.dk,
-   blurb:'Chapter 23 of Chronic Wound Care, the SCALE consensus statement on skin changes at life\u2019s end, introduced by the SCALE Panel Co-chair.', url:LIB},
-  {d:11, date:'2026-12-15', deliver:'https://pawsic.org/skin-failure-position-paper/', type:'Library', title:'The Skin Failure Library', short:'Skin Failure Library', who:'Dr. Diane L. Krasner', photo:IMG.dk,
-   blurb:'References and tools gathered by the PAWSIC Skin Failure Special Interest Group.', url:'https://memberships.pawsic.org/project/sf-sig-for-members/'},
-  {d:12, date:'2026-12-16', deliver:'https://pawsic.org/12-days', type:'Finale', title:'All twelve gifts, and a thank-you from our board', short:'The finale', who:'Jeanine Maguire and the PAWSIC board', photo:IMG.jm,
-   blurb:'Every gift in one place, a holiday thank-you from the PAWSIC board, and a first look at 2027.', url:LIB, cta:'See all gifts'}
+  {d:10, date:'2026-12-14', deliver:'https://pawsic.org/12-days/gifts/Chronic-Wound-Care-Chapter-23-SCALE.pdf', type:'E-book', title:'Skin Changes At Life\u2019s End (SCALE)', short:'E-book, Ch. 23', who:'Dr. Diane L. Krasner', photo:IMG.dk,
+   blurb:'Chapter 23 of Chronic Wound Care, the SCALE consensus statement on skin changes at life\u2019s end, introduced by the SCALE Panel Co-chair.', url:'https://pawsic.org/12-days/gifts/Chronic-Wound-Care-Chapter-23-SCALE.pdf', files:[['Chronic Wound Care, Chapter 23: SCALE','gifts/Chronic-Wound-Care-Chapter-23-SCALE.pdf']]},
+  {d:11, date:'2026-12-15', deliver:'https://pawsic.org/12-days/gifts/SF-PSFCPP-Skin-Failure-Codes-Position-Paper.pdf', type:'Library', title:'The Skin Failure Library', short:'Skin Failure Library', who:'Dr. Diane L. Krasner', photo:IMG.dk,
+   blurb:'Seven references and tools gathered by the PAWSIC Skin Failure Special Interest Group, from the position paper to the clinical assessment guide.', url:'https://pawsic.org/12-days/gifts/SF-PSFCPP-Skin-Failure-Codes-Position-Paper.pdf', files:[['Skin Failure Codes Position Paper','gifts/SF-PSFCPP-Skin-Failure-Codes-Position-Paper.pdf'],['Position Paper at a Glance','gifts/SF-PSFCPP-Position-Paper-at-a-Glance.pdf'],['SF SIG Position Statements (Nov 2025)','gifts/SF-SF-SIG-Position-Statements-Nov-2025.pdf'],['Skin Failure Clinical Assessment Guide','gifts/SF-Skin-Failure-Clinical-Assessment-Guide-June-2025.pdf'],['AADA and PAWSIC Revised Code Proposal','gifts/SF-AADA-PAWSIC-Revised-Code-Proposal-Sept-2025.pdf'],['Skin Failure References (Jan 2026)','gifts/SF-Skin-Failure-References-Jan-2026.pdf'],['Commentary by Dr. La Puma (Aug 2025)','gifts/SF-Skin-Failure-Commentary-La-Puma-Aug-2025.pdf']]},
+  {d:12, date:'2026-12-16', deliver:'https://pawsic.org/#12-days', type:'Finale', title:'All twelve gifts, and a thank-you from our board', short:'The finale', who:'Jeanine Maguire and the PAWSIC board', photo:IMG.jm,
+   blurb:'Every gift in one place, a holiday thank-you from the PAWSIC board, and a first look at 2027.', url:'https://pawsic.org/#12-days', files:[['Mobile Wound Group Checklist: Core Standards','/mobile-wound-group-checklist/files/PAWSIC-MWG-Checklist-2026-Core-Standards.pdf'],['Martin-WISE Health Literacy Tool','gifts/Martin-WISE-Health-Literacy-Tool.pdf'],['Chronic Wound Care, Chapter 23: SCALE','gifts/Chronic-Wound-Care-Chapter-23-SCALE.pdf'],['Skin Failure Codes Position Paper','gifts/SF-PSFCPP-Skin-Failure-Codes-Position-Paper.pdf']]}
 ];
 /* door layout on the facade: [col, row, colSpan, rowSpan] on a 4 x 5 grid */
 /* full webinar recordings on the PAWSIC Vimeo account: [video id, unlisted hash, minutes] */
@@ -218,6 +223,10 @@ const MAKE_WEBHOOK = 'https://hook.us2.make.com/5ltfh3hiv4o3r641md0gxkwc3i5do59i
 const LIVE = /(^|\.)pawsic\.org$/.test(location.hostname);   // never creates real members from previews
 const isMember = () => { try { return localStorage.getItem('pawsicFreeMember') === '1'; } catch(e){ return false; } };
 const giftUrl = x => x.deliver || x.url;
+function giftFiles(x){
+  return `<p class="free" style="margin-bottom:12px">Your gift${x.files.length > 1 ? 's' : ''}, ready to download:</p><ul class="files">${x.files.map(([label, href]) =>
+    `<li><a class="file" href="${href}" target="_blank" rel="noopener" download><span>${esc(label)}</span><b>Download PDF &darr;</b></a></li>`).join('')}</ul>`;
+}
 function giftButton(x){
   return `<div class="ctas"><a class="btn" href="${x.tool || giftUrl(x)}" target="_blank" rel="noopener">${esc(x.cta||'Open your gift')}</a></div>`;
 }
@@ -297,7 +306,7 @@ function showGift(x, justJoined){
     <p>${esc(x.blurb)}</p>
     ${justJoined ? `<div class="unlocked" style="margin-top:24px"><strong>Welcome to PAWSIC.</strong> Your free membership is set up and your login is on its way to ${esc(justJoined)}. Every other gift in the calendar now opens for you too.</div>` : ''}
     ${videoBlock(x, member)}
-    <div id="gAction">${member ? (VIMEO[x.d] && !x.tool ? '' : giftButton(x))
+    <div id="gAction">${member ? (x.files ? giftFiles(x) : (VIMEO[x.d] && !x.tool ? '' : giftButton(x)))
       : giftMode === 'member'
         ? `<p class="free">Already a PAWSIC member? Confirm your email and every gift opens right here.</p>${memberForm()}
       <p style="margin-top:16px;font-size:15px">Not a member yet? <a class="link" href="#" id="toJoin">Join free in 30 seconds</a></p>`
