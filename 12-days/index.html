@@ -116,6 +116,8 @@ footer{grid-column:1/-1;font-size:13px;color:rgba(238,245,248,.6);padding-top:8p
   .stage canvas{-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
 }
 @media (max-width:640px){ .lede{font-size:17px} .g{padding:24px} .g h2{font-size:26px} }
+html.embed body{min-height:0} html.embed .wrap{min-height:0;padding-top:40px} html.embed .logo{display:none} html.embed .stage{max-height:760px}
+html.embed footer{display:none}
 @media (prefers-reduced-motion:reduce){ .status .dot{animation:none} dialog[open]{animation:none} }
 </style>
 </head>
@@ -207,7 +209,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 
 /* ------------------------------------------------------------------ page UI */
 const toastEl = document.getElementById('toast'); let toastT;
-function toast(m){ toastEl.textContent=m; toastEl.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>toastEl.classList.remove('show'),2600); }
+function toast(m){ toastEl.textContent=m; try { if (window.self !== window.top) { const fr = window.frameElement.getBoundingClientRect(); toastEl.style.position='absolute'; toastEl.style.bottom='auto'; toastEl.style.top = Math.min(fr.height - 120, Math.max(16, window.parent.innerHeight - fr.top - 140)) + 'px'; } } catch (e) {} toastEl.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>toastEl.classList.remove('show'),2600); }
 const dlg = document.getElementById('gift');
 const avatar = x => x.photo ? `<img class="ph" src="${x.photo}" alt="${esc(x.who)}">` : `<span class="ph mono" aria-hidden="true">${esc(x.mono||'P')}</span>`;
 /* Sign-up uses the same shared PAWSIC form as the checklist and webinar pages: it creates a free
@@ -234,6 +236,16 @@ function regForm(x){
     <div class="err" id="r-err" role="alert"></div>
     <button class="btn" type="submit" id="r-go">Join free and open my gift</button>
   </form>`;
+}
+// Embedded in the pawsic.org homepage: the homepage sizes the frame to this page, so the gift window is placed inside the part the visitor can see.
+let EMBED = false; try { EMBED = window.self !== window.top && !!window.parent.document; } catch (e) {}
+if (EMBED) document.documentElement.classList.add('embed');
+function placeInEmbed(){
+  if (!EMBED) return;
+  const dlg = document.getElementById('gift'), fr = window.frameElement, pw = window.parent;
+  const seen = Math.max(0, -fr.getBoundingClientRect().top);
+  dlg.style.maxHeight = (pw.innerHeight - 48) + 'px';
+  dlg.style.margin = Math.max(16, seen + 24) + 'px auto auto';
 }
 const CAN_EMBED = LIVE || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);   // review copies cannot embed other sites
 const playIcon = '<div class="play"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M7 4l11 7-11 7z" fill="#EEF5F8"/></svg></div>';
@@ -267,6 +279,7 @@ function showGift(x, justJoined){
     <div id="gAction">${member ? (VIMEO[x.d] && !x.tool ? '' : giftButton(x)) : `<p class="free">Free with a PAWSIC membership. Join in 30 seconds and it opens right away.</p>${regForm(x)}
       <p style="margin-top:16px;font-size:15px">Already a member? <a class="link" href="${x.url}" target="_blank" rel="noopener">Log in to open it</a></p>`}</div>`;
   if (!dlg.open) dlg.showModal();
+  placeInEmbed();
   if (member) return;
   const form = document.getElementById('reg'), err = document.getElementById('r-err');
   form.addEventListener('submit', e => {
