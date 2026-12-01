@@ -243,9 +243,21 @@ if (EMBED) document.documentElement.classList.add('embed');
 function placeInEmbed(){
   if (!EMBED) return;
   const dlg = document.getElementById('gift'), fr = window.frameElement, pw = window.parent;
-  const seen = Math.max(0, -fr.getBoundingClientRect().top);
-  dlg.style.maxHeight = (pw.innerHeight - 48) + 'px';
-  dlg.style.margin = Math.max(16, seen + 24) + 'px auto auto';
+  // height of any sticky or fixed bar covering the top of the homepage
+  let inset = 0;
+  try { let n = pw.document.elementFromPoint(pw.innerWidth / 2, 2);
+    while (n && n !== pw.document.body && n !== fr){ const pos = pw.getComputedStyle(n).position;
+      if (pos === 'fixed' || pos === 'sticky'){ inset = Math.max(0, n.getBoundingClientRect().bottom); break; } n = n.parentElement; } } catch (e) {}
+  // bring as much of the calendar into view as the screen allows, so the gift window has room
+  let r = fr.getBoundingClientRect();
+  const room = pw.innerHeight - inset;
+  let move = 0;
+  if (r.top > inset) move = Math.min(r.top - inset, Math.max(0, r.bottom - pw.innerHeight));
+  else if (r.bottom < pw.innerHeight) move = -Math.min(inset - r.top, pw.innerHeight - r.bottom);
+  if (Math.abs(move) > 1){ pw.scrollBy({top: move, behavior: 'instant'}); r = fr.getBoundingClientRect(); }
+  const top = Math.max(0, inset - r.top), bottom = Math.min(r.height, pw.innerHeight - r.top);
+  dlg.style.maxHeight = Math.max(320, Math.min(room, bottom - top) - 32) + 'px';
+  dlg.style.margin = (top + 16) + 'px auto auto';
 }
 const CAN_EMBED = LIVE || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);   // review copies cannot embed other sites
 const playIcon = '<div class="play"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M7 4l11 7-11 7z" fill="#EEF5F8"/></svg></div>';
