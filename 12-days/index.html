@@ -166,7 +166,7 @@ html.embed footer{display:none}
 <script>
 /* ------------------------------------------------------------------ data */
 const LIB = 'https://memberships.pawsic.org/project/pawsic_library/';
-const IMG = { mf:'img/michael-fragala.jpg', cm:'img/catherine-milne.jpg', jm:'img/jeanine-maguire.jpg', se:'img/suzie-ehmann.jpg', dk:'img/diane-krasner.jpg',
+const IMG = {jj:'img/jonathan-johnson.jpg',  mf:'img/michael-fragala.jpg', cm:'img/catherine-milne.jpg', jm:'img/jeanine-maguire.jpg', se:'img/suzie-ehmann.jpg', dk:'img/diane-krasner.jpg',
   sw:'img/stephanie-woelfel.jpg', mm:'img/mary-martin.jpg', jb:'img/jennifer-bierhup.jpg' };
 const DAYS = [
   {d:1, date:'2026-12-01', deliver:'https://pawsic.org/12-days?day=1', type:'Welcome + course', title:'Welcome to the 12 Days of PAWSIC', short:'Wound Basics 101', who:'Jeanine Maguire', photo:IMG.jm,
@@ -175,8 +175,8 @@ const DAYS = [
    blurb:'A ready-to-use checklist for mobile wound care teams, introduced by the clinician who built it.', url:'https://pawsic.org/mobile-wound-group-checklist/download/', files:[['Core Standards checklist','/mobile-wound-group-checklist/files/PAWSIC-MWG-Checklist-2026-Core-Standards.pdf'],['Skilled nursing add-on','/mobile-wound-group-checklist/files/PAWSIC-MWG-Checklist-2026-SNF-Add-On.pdf'],['Home health add-on','/mobile-wound-group-checklist/files/PAWSIC-MWG-Checklist-2026-HHA-Add-On.pdf'],['Assisted living add-on','/mobile-wound-group-checklist/files/PAWSIC-MWG-Checklist-2026-ALF-IL-Add-On.pdf']]},
   {d:3, date:'2026-12-03', deliver:'https://pawsic.org/lymphatic-health-lymphedema/watch/', type:'Webinar', title:'Lymphatic Health: Why Recognizing and Treating Lymphedema Matters', short:'Lymphedema', who:'Suzie Ehmann', photo:IMG.se,
    blurb:'A full on-demand webinar on why lymphedema deserves attention in post-acute care.', url:'https://memberships.pawsic.org/lymphatic-healthwhy-recognizing-and-treating-lymphedema-matters/'},
-  {d:4, date:'2026-12-04', deliver:null, type:'Patient voice', title:'The Patient Voice', short:'Patient Voice', who:'PAWSIC', photo:null, mono:'P',
-   blurb:'Wound care seen through the patient\u2019s eyes: what people living with wounds want every clinician to know.', url:LIB},
+  {d:4, date:'2026-12-04', deliver:'https://pawsic.org/12-days?day=4', type:'Webinar', title:'Social Determinants of Health and Chronic Wounds', short:'SDOH webinar', who:'Dr. Jonathan Johnson', photo:IMG.jj,
+   blurb:'Dr. Johnson\u2019s webinar defines how chronic wounds and the social determinants of health affect each other, outlines the primary social determinants, and explores the health disparities behind them. Introduced by Angel Sutton, PAWSIC Education Co-Chair.', url:'https://pawsic.org/12-days?day=4'},
   {d:5, date:'2026-12-07', deliver:'https://pawsic.org/12-days?day=5', type:'Webinar', title:'Rehab’s Role in the DFU Journey', short:'Rehab and DFU', who:'Stephanie Woelfel', photo:IMG.sw,
    blurb:'How physical and occupational therapists support patients through the diabetic foot ulcer journey.', url:'https://memberships.pawsic.org/rehabs-role-in-dfu-journey/'},
   {d:6, date:'2026-12-08', deliver:'https://pawsic.org/12-days/gifts/Martin-WISE-Health-Literacy-Tool.pdf', type:'Tool + webinar', title:'Martin-WISE Health Literacy Tool', short:'Martin-WISE', who:'Mary Martin', photo:IMG.mm,
@@ -196,9 +196,9 @@ const DAYS = [
 ];
 /* door layout on the facade: [col, row, colSpan, rowSpan] on a 4 x 5 grid */
 /* full webinar recordings on the PAWSIC Vimeo account: [video id, unlisted hash, minutes] */
-const VIMEO = {1:['1196531439','e669c48167',235], 3:['1196334013','',59], 5:['1221380118','3c7b700afa',61], 7:['1153084358','36e09c2c6b',61], 9:['1153075724','3b89d29a6e',57], 6:['1177492331','5caabe27bc',55]};
+const VIMEO = {1:['1196531439','e669c48167',235], 4:['1178318326','',60], 3:['1196334013','',59], 5:['1221380118','3c7b700afa',61], 7:['1153084358','36e09c2c6b',61], 9:['1153075724','3b89d29a6e',57], 6:['1177492331','5caabe27bc',55]};
 /* short author video messages on the PAWSIC Vimeo account: [video id, unlisted hash] (playable before sign-up) */
-const INTRO = {1:['1249539829','057a95aad2'], 2:['1251483027','778126861d'], 3:['1249539840','be07cee52e'], 5:['1249539856','22692a9d3f'], 6:['1244372210','83ac2471fe'], 7:['1248511185','220d34f70d'], 9:[['1251490668','cdf957ae82','Dr. Jayesh Shah'],['1243800462','53c866b9cf','Catherine Milne']], 10:['1249214708','29a96a5a65'], 11:['1249213594','8d5b65d575'], 12:['1251516606','8be676ac78']};
+const INTRO = {4:['1251769258','b57f8f366d','Angel Sutton'], 1:['1249539829','057a95aad2'], 2:['1251483027','778126861d'], 3:['1249539840','be07cee52e'], 5:['1249539856','22692a9d3f'], 6:['1244372210','83ac2471fe'], 7:['1248511185','220d34f70d'], 9:[['1251490668','cdf957ae82','Dr. Jayesh Shah'],['1243800462','53c866b9cf','Catherine Milne']], 10:['1249214708','29a96a5a65'], 11:['1249213594','8d5b65d575'], 12:['1251516606','8be676ac78']};
 const AREA = {1:[0,0,2,2],2:[2,0,1,1],3:[3,0,1,1],4:[2,1,2,1],5:[0,2,1,1],6:[1,2,1,1],7:[2,2,1,1],8:[3,2,1,1],
   9:[0,3,1,1],10:[1,3,1,1],11:[0,4,2,1],12:[2,3,2,2]};
 
