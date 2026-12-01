@@ -292,8 +292,7 @@ function videoBlock(x, member){
 let giftMode = 'join';   // 'join' = full sign-up form, 'member' = existing members confirm their email
 function memberForm(){
   return `<form class="reg" id="mem" novalidate>
-    <div class="row"><label for="m-first">First name<input id="m-first" name="firstName" autocomplete="given-name" required></label>
-      <label for="m-email">Email you use for PAWSIC<input id="m-email" name="email" type="email" autocomplete="email" required></label></div>
+    <label for="m-email">Email you use for PAWSIC<input id="m-email" name="email" type="email" autocomplete="email" required></label>
     <p class="err" id="m-err" role="alert" aria-live="polite"></p>
     <button class="btn" id="m-go" type="submit">Open my gifts &rarr;</button>
   </form>`;
@@ -309,7 +308,7 @@ function showGift(x, justJoined){
     ${videoBlock(x, member)}
     <div id="gAction">${member ? (x.files ? giftFiles(x) : (VIMEO[x.d] && !x.tool ? '' : giftButton(x)))
       : giftMode === 'member'
-        ? `<p class="free">Already a PAWSIC member? Confirm your email and every gift opens right here.</p>${memberForm()}
+        ? `<p class="free">Already a PAWSIC member? Enter your email and every gift opens right here.</p>${memberForm()}
       <p style="margin-top:16px;font-size:15px">Not a member yet? <a class="link" href="#" id="toJoin">Join free in 30 seconds</a></p>`
         : `<p class="free">Free with a PAWSIC membership. Join in 30 seconds and it opens right away.</p>${regForm(x)}
       <p style="margin-top:16px;font-size:15px">Already a member? <a class="link" href="#" id="toMember">Open your gifts here</a></p>`}</div>`;
@@ -322,19 +321,16 @@ function showGift(x, justJoined){
     const mf = document.getElementById('mem'), merr = document.getElementById('m-err');
     mf.addEventListener('submit', e => {
       e.preventDefault(); merr.textContent = '';
-      if (!mf.checkValidity()){ merr.textContent = 'Please add your first name and email.'; mf.reportValidity(); return; }
+      if (!mf.checkValidity()){ merr.textContent = 'Please enter the email you use for PAWSIC.'; mf.reportValidity(); return; }
       const params = new URLSearchParams(new FormData(mf));
-      params.set('returning', 'yes');   // Make 5281344: existing member, no profile changes, sends the 12 Days welcome-back email
-      params.set('courseId', `12days-2026-day${x.d}`);
-      params.set('courseName', `The 12 Days of PAWSIC, Day ${x.d}: ${x.title}`);
-      params.set('watchUrl', giftUrl(x));
-      params.set('emailType', '12days');
+      params.set('returning', 'yes');   // Make 5281344: membership check only, nothing is created, logged or emailed
+      params.set('emailType', 'check');
       const b = document.getElementById('m-go'); b.disabled = true; b.textContent = 'Opening your gifts…';
       const done = () => { try { localStorage.setItem('pawsicFreeMember','1'); } catch(e2){} giftMode = 'join'; showGift(x); };
       const notFound = msg => { b.disabled = false; b.textContent = 'Open my gifts \u2192';
         merr.innerHTML = msg + ' <a href="#" id="nfJoin" class="link">Join free in 30 seconds</a>';
-        document.getElementById('nfJoin').onclick = ev => { ev.preventDefault(); const fn = mf.elements.firstName.value, em = mf.elements.email.value;
-          giftMode = 'join'; showGift(x); const rf = document.getElementById('reg'); if (rf){ rf.elements.firstName.value = fn; rf.elements.email.value = em; } }; };
+        document.getElementById('nfJoin').onclick = ev => { ev.preventDefault(); const em = mf.elements.email.value;
+          giftMode = 'join'; showGift(x); const rf = document.getElementById('reg'); if (rf){ rf.elements.email.value = em; } }; };
       if (!LIVE){ setTimeout(done, 400); return; }
       // Make 5281344 looks the email up in MemberPress and answers {"member": true|false}
       fetch(MAKE_WEBHOOK, {method:'POST', body:params})
