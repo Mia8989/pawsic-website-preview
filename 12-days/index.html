@@ -168,8 +168,8 @@ const LIB = 'https://memberships.pawsic.org/project/pawsic_library/';
 const IMG = { mf:'img/michael-fragala.jpg', cm:'img/catherine-milne.jpg', jm:'img/jeanine-maguire.jpg', se:'img/suzie-ehmann.jpg', dk:'img/diane-krasner.jpg',
   sw:'img/stephanie-woelfel.jpg', mm:'img/mary-martin.jpg', jb:'img/jennifer-bierhup.jpg' };
 const DAYS = [
-  {d:1, date:'2026-12-01', deliver:'https://pawsic.org/mobile-wound-group-checklist/download/', type:'Welcome gift', title:'Welcome to the 12 Days of PAWSIC', short:'Welcome to PAWSIC', who:'Jeanine Maguire', photo:IMG.jm,
-   blurb:'Jeanine opens the calendar, and your first gift is ready: the PAWSIC Mobile Wound Group Checklist, a free tool for choosing and reviewing the wound care teams that serve your patients.', url:'https://pawsic.org/mobile-wound-group-checklist/download/', files:[['Core Standards checklist','/mobile-wound-group-checklist/files/PAWSIC-MWG-Checklist-2026-Core-Standards.pdf'],['Skilled nursing add-on','/mobile-wound-group-checklist/files/PAWSIC-MWG-Checklist-2026-SNF-Add-On.pdf'],['Home health add-on','/mobile-wound-group-checklist/files/PAWSIC-MWG-Checklist-2026-HHA-Add-On.pdf'],['Assisted living add-on','/mobile-wound-group-checklist/files/PAWSIC-MWG-Checklist-2026-ALF-IL-Add-On.pdf']]},
+  {d:1, date:'2026-12-01', deliver:'https://pawsic.org/#12-days', type:'Welcome', title:'Welcome to the 12 Days of PAWSIC', short:'Welcome to PAWSIC', who:'Jeanine Maguire', photo:IMG.jm,
+   blurb:'Jeanine opens the calendar: who PAWSIC is, who we serve across post-acute care, and the eleven gifts still to come. Tomorrow\u2019s door: the Mobile Wound Group Checklist.', url:'https://pawsic.org/#12-days', welcome:true},
   {d:2, date:'2026-12-02', deliver:'https://pawsic.org/mobile-wound-group-checklist/download/', type:'Resource', title:'Mobile Wound Group Checklist', short:'Wound checklist', who:'Pamela Scarborough', mono:'PS',
    blurb:'A ready-to-use checklist for mobile wound care teams, introduced by the clinician who built it.', url:'https://pawsic.org/mobile-wound-group-checklist/download/', files:[['Core Standards checklist','/mobile-wound-group-checklist/files/PAWSIC-MWG-Checklist-2026-Core-Standards.pdf'],['Skilled nursing add-on','/mobile-wound-group-checklist/files/PAWSIC-MWG-Checklist-2026-SNF-Add-On.pdf'],['Home health add-on','/mobile-wound-group-checklist/files/PAWSIC-MWG-Checklist-2026-HHA-Add-On.pdf'],['Assisted living add-on','/mobile-wound-group-checklist/files/PAWSIC-MWG-Checklist-2026-ALF-IL-Add-On.pdf']]},
   {d:3, date:'2026-12-03', deliver:'https://pawsic.org/lymphatic-health-lymphedema/watch/', type:'Webinar', title:'Lymphatic Health: Why Recognizing and Treating Lymphedema Matters', short:'Lymphedema', who:'Suzie Ehmann', photo:IMG.se,
@@ -306,7 +306,7 @@ function showGift(x, justJoined){
     <p>${esc(x.blurb)}</p>
     ${justJoined ? `<div class="unlocked" style="margin-top:24px"><strong>Welcome to PAWSIC.</strong> Your free membership is set up and your login is on its way to ${esc(justJoined)}. Every other gift in the calendar now opens for you too.</div>` : ''}
     ${videoBlock(x, member)}
-    <div id="gAction">${member ? (x.files ? giftFiles(x) : (VIMEO[x.d] && !x.tool ? '' : giftButton(x)))
+    <div id="gAction">${member ? (x.welcome ? '' : x.files ? giftFiles(x) : (VIMEO[x.d] && !x.tool ? '' : giftButton(x)))
       : giftMode === 'member'
         ? `<p class="free">Already a PAWSIC member? Enter your email and every gift opens right here.</p>${memberForm()}
       <p style="margin-top:16px;font-size:15px">Not a member yet? <a class="link" href="#" id="toJoin">Join free in 30 seconds</a></p>`
