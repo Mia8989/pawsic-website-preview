@@ -98,7 +98,8 @@ a.video{text-decoration:none}
 .reg input:focus-visible,.reg select:focus-visible{outline:3px solid var(--blue);outline-offset:1px;border-color:transparent}
 .reg .check{display:flex;gap:8px;align-items:flex-start;font-weight:500;font-size:14px;line-height:1.45;color:var(--body)}
 .reg .check input{margin-top:3px;width:18px;height:18px;flex:none}
-.reg .err{color:#B42318;font-size:14px;font-weight:600;min-height:1em}
+.reg .err{color:#B42318;font-size:14px;font-weight:600;min-height:1em;line-height:1.5}
+.reg .err .link{color:var(--indigo)}
 .reg button{justify-self:start;border:0;cursor:pointer}
 .unlocked{background:var(--ice);border-radius:var(--r-md);padding:16px;font-size:15px;line-height:1.6;color:var(--body);margin-bottom:16px}
 .unlocked strong{color:var(--ink)}
@@ -330,8 +331,16 @@ function showGift(x, justJoined){
       params.set('emailType', '12days');
       const b = document.getElementById('m-go'); b.disabled = true; b.textContent = 'Opening your gifts…';
       const done = () => { try { localStorage.setItem('pawsicFreeMember','1'); } catch(e2){} giftMode = 'join'; showGift(x); };
+      const notFound = msg => { b.disabled = false; b.textContent = 'Open my gifts \u2192';
+        merr.innerHTML = msg + ' <a href="#" id="nfJoin" class="link">Join free in 30 seconds</a>';
+        document.getElementById('nfJoin').onclick = ev => { ev.preventDefault(); const fn = mf.elements.firstName.value, em = mf.elements.email.value;
+          giftMode = 'join'; showGift(x); const rf = document.getElementById('reg'); if (rf){ rf.elements.firstName.value = fn; rf.elements.email.value = em; } }; };
       if (!LIVE){ setTimeout(done, 400); return; }
-      fetch(MAKE_WEBHOOK, {method:'POST', mode:'no-cors', body:params, keepalive:true}).then(done, done);
+      // Make 5281344 looks the email up in MemberPress and answers {"member": true|false}
+      fetch(MAKE_WEBHOOK, {method:'POST', body:params})
+        .then(r => r.json())
+        .then(j => j && j.member === true ? done() : notFound('We couldn\u2019t find a PAWSIC membership for that email. Try the email you joined with, or'))
+        .catch(() => notFound('We couldn\u2019t check your membership just now. Please try again, or'));
     });
     return;
   }
