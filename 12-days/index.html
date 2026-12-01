@@ -291,7 +291,7 @@ function showGift(x, justJoined){
     params.set('courseId', `12days-2026-day${x.d}`);
     params.set('courseName', `The 12 Days of PAWSIC, Day ${x.d}: ${x.title}`);
     params.set('watchUrl', giftUrl(x));
-    params.set('emailType', 'member');   // Make sends the general 'Welcome to PAWSIC, your resource is ready' email, not the course one
+    params.set('emailType', '12days');   // Make scenario 5281344 sends the 12 Days of PAWSIC branded email (modules 30 and 31)
     const btn = document.getElementById('r-go'); btn.disabled = true; btn.textContent = 'Opening your gift…';
     const done = () => { try { localStorage.setItem('pawsicFreeMember','1'); } catch(e2){} showGift(x, params.get('email')); };
     if (!LIVE){ setTimeout(done, 400); return; }     // preview: show the flow without creating a member
