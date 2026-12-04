@@ -184,7 +184,8 @@ const DAYS = [
   {d:7, date:'2026-12-09', deliver:'https://pawsic.org/12-days?day=7', type:'Webinar', title:'Beyond the Mattress', short:'Beyond the Mattress', who:'Michael Fragala', photo:IMG.mf,
    blurb:'An on-demand webinar on support surfaces and what to consider beyond the mattress itself.', url:LIB},
   {d:8, date:'2026-12-10', deliver:'https://pawsic.org/podcast', type:'Podcast', title:'Healing by Design, the PAWSIC podcast', short:'Healing by Design', who:'Jennifer Bierhup', photo:IMG.jb,
-   blurb:'Conversations with the people shaping wound care and skin health in post-acute settings.', url:'https://pawsic.org/podcast', cta:'Listen now'},
+   yt:['ixymyBCzvZc','Breaking Down the Silos in Wound Care, Healing by Design Ep. 6'],
+   blurb:'Episode 6: Breaking Down the Silos in Wound Care, with Harris, Maguire, Ramdas and Bauer. Watch the full episode right here, then find every episode on our podcast page.', url:'https://pawsic.org/podcast', cta:'All episodes'},
   {d:9, date:'2026-12-11', deliver:'https://pawsic.org/12-days?day=9', type:'Webinar', title:'Pyoderma for Post-Acute Care', short:'Pyoderma', who:'Dr. Jayesh Shah and Catherine Milne', photo:IMG.cm,
    blurb:'An on-demand webinar on pyoderma, built for post-acute teams.', url:'https://memberships.pawsic.org/pyoderma-for-post-acute-care/'},
   {d:10, date:'2026-12-14', deliver:'https://pawsic.org/12-days/gifts/Chronic-Wound-Care-Chapter-23-SCALE.pdf', type:'E-book', title:'Skin Changes At Life\u2019s End (SCALE)', short:'E-book, Ch. 23', who:'Dr. Diane L. Krasner', photo:IMG.dk,
@@ -295,6 +296,12 @@ function videoBlock(x, member){
     const [id, h, min] = v;
     out += member ? player(id, h, x.cert ? x.cert[0] : x.title, `Full webinar &middot; ${min} min`)
                   : `<div class="video locked${intro ? ' slim' : ''}" aria-label="Webinar locked until you join">${intro ? '' : playIcon}<span>Full webinar &middot; ${min} min &middot; opens when you join free</span></div>`;
+  }
+  if (x.yt){
+    const [yid, ytitle] = x.yt;
+    out += !member ? `<div class="video locked${intro ? ' slim' : ''}" aria-label="Episode locked until you join">${intro ? '' : playIcon}<span>Full episode &middot; opens when you join free</span></div>`
+         : CAN_EMBED ? `<div class="video embed"><iframe src="https://www.youtube-nocookie.com/embed/${yid}?rel=0" title="${esc(ytitle)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>`
+         : `<a class="video" href="https://www.youtube.com/watch?v=${yid}" target="_blank" rel="noopener">${playIcon}<span>Full episode &middot; plays here on pawsic.org</span></a>`;
   }
   return out;
 }
