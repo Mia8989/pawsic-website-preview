@@ -441,10 +441,10 @@ html,body{overflow-x:clip!important}
 
           <div class="field">
             <label for="fMsg" id="msgLabel">Your thank-you</label>
-            <textarea id="fMsg" name="body" required maxlength="1000" placeholder="Thank you for..." aria-describedby="err-fMsg msgCount"></textarea>
+            <textarea id="fMsg" name="body" required maxlength="2000" placeholder="Thank you for..." aria-describedby="err-fMsg msgCount"></textarea>
             <div class="msg-foot">
               <p class="ferr" id="err-fMsg" hidden></p>
-              <span class="counter" id="msgCount"><span id="msgNum">0</span> of 1,000 characters</span>
+              <span class="counter" id="msgCount"><span id="msgNum">0</span> of 2,000 characters</span>
             </div>
             <p class="sr-only" id="msgLive" aria-live="polite"></p>
           </div>
@@ -696,7 +696,7 @@ const SUBMIT_ENDPOINT = GW_API ? GW_API + '/submit' : '';
   function count(){
     const n = msg.value.length;
     $('msgNum').textContent = n.toLocaleString('en-US');
-    const left = 1000 - n;
+    const left = 2000 - n;
     $('msgLive').textContent = left <= 100 ? left + ' characters left' : '';
   }
   msg.addEventListener('input', count); count();
@@ -735,7 +735,7 @@ const SUBMIT_ENDPOINT = GW_API ? GW_API + '/submit' : '';
     const email = $('fEmail').value.trim();
     const add = (id, text) => { errs.push([id, text]); setErr(id, text); };
     if (!name) add('fName', 'Please add your first name.'); else setErr('fName');
-    if (!body) add('fMsg', 'Please write your note.'); else if (body.length > 1000) add('fMsg', 'Please keep your note to 1,000 characters.'); else setErr('fMsg');
+    if (!body) add('fMsg', 'Please write your note.'); else if (body.length > 2000) add('fMsg', 'Please keep your note to 2,000 characters.'); else setErr('fMsg');
     if (email && !EMAIL.test(email)) add('fEmail', 'That email does not look right. Please check it, or leave it blank.'); else setErr('fEmail');
     if (!$('fConsent').checked) add('fConsent', 'Please tick the box so we can share your note.'); else setErr('fConsent');
     const mf = $('fMedia').files[0];
