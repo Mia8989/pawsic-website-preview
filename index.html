@@ -357,7 +357,7 @@
     <script>
       /* BANNER SWITCH: midnight Eastern = 05:00 UTC */
       (function(){
-        var NEW_YEAR_ON=false; /* set to true when Dahlia approves the New Year banner */
+        var NEW_YEAR_ON=true; /* approved by Dahlia 2026-12-15; set to false to show the standard banner instead */
         var now=Date.now(),q=(/[?&]banner=(holiday|newyear|standard)(?:&|$)/.exec(location.search)||[])[1];
         var show=q||(now<Date.UTC(2026,11,24,5)?'':now<Date.UTC(2027,0,1,5)?'holiday':NEW_YEAR_ON?'newyear':'standard');
         var old=document.getElementById('12-days'),t=document.getElementById(show==='holiday'?'holidayHeroTpl':'newYearHeroTpl');
