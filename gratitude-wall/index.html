@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2VRLWNKKNS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2VRLWNKKNS');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The PAWSIC Gratitude Wall</title>
+<meta name="description" content="Thank a nurse, doctor, therapist, aide or any clinician who cared for you or someone you love. Share a story, make a pledge, or give in their name.">
+<link rel="canonical" href="https://pawsic.org/gratitude-wall/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pawsic.org/gratitude-wall/">
+<meta property="og:title" content="The PAWSIC Gratitude Wall: I never got to say thank you">
+<meta property="og:description" content="Someone in healthcare fought for you, or for someone you love. This is the place to thank them, and to pass that care on.">
+<meta property="og:image" content="https://pawsic.org/images/pawsic-og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/css/style.css?v=20260713b">
+<link rel="stylesheet" href="/css/v2-overrides.css?v=20260929">
+<style>
+:root{
+  --navy:#0C1F3F; --indigo:#1E3A6E; --logo-blue:#1A5494; --blue:#2B7CCA; --bright:#38B6FF;
+  --gold:#C9A84C; --cream:#FAF8F4; --ice:#EEF5F8;
+  --gold-ink:#7A5E14;           /* shade of gold, for small text (5.9:1 on white) */
+  --paper:#FFFFFF; --paper-ice:#F5F9FB;
+  --text:#14243D; --muted:#4A5A70;
+  --line:rgba(12,31,63,.14); --line-soft:rgba(12,31,63,.08);
+  --focus:#1A5494;
+  --err:#7A5E14;              /* errors use the dark gold shade; brand bans red */
+  --shadow:0 1px 2px rgba(12,31,63,.06), 0 12px 32px rgba(12,31,63,.08);
+  --shadow-lift:0 2px 4px rgba(12,31,63,.06), 0 32px 64px rgba(12,31,63,.16);
+  --r-paper:4px; --r-ui:8px;
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+[hidden]{display:none!important}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.boy{color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:19px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.boy p{margin:0}
+.boy h1,.boy h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;color:var(--navy);margin:0}
+.boy h1{font-size:clamp(56px,7.6vw,112px);line-height:1.02;letter-spacing:-.025em}
+.boy h2{font-size:clamp(38px,4.4vw,56px);line-height:1.08;letter-spacing:-.02em}
+.boy .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.kicker{font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--logo-blue);margin:0 0 16px!important}
+.lede{font-size:21px;line-height:1.6;color:var(--text);max-width:30em}
+
+/* one primary button style for the whole page */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:16px 28px;border:0;border-radius:var(--r-ui);
+  background:var(--navy);color:#fff!important;font:600 18px/1.2 Inter,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--indigo);color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+.tlink{color:var(--logo-blue);font-weight:600;font-size:18px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;display:inline-flex;align-items:center;min-height:44px}
+.tlink:hover{color:var(--navy)}
+.boy a:focus-visible,.boy button:focus-visible,.boy input:focus-visible,.boy select:focus-visible,.boy textarea:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+/* HERO */
+.gw-hero{background:var(--cream);position:relative;z-index:2;padding:96px 0 32px}
+.gw-hero-grid{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);gap:80px;align-items:start}
+.gw-hero h1{margin-bottom:32px;font-size:clamp(44px,5.4vw,80px);line-height:1.06;text-wrap:balance}
+.gw-hero h1 em{display:block;font-style:italic;color:var(--logo-blue);margin-top:.12em}
+.gw-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:40px}
+.aud{margin-top:40px!important;margin-bottom:64px!important;padding-top:24px;border-top:1px solid var(--line);font-size:17px;color:var(--muted);max-width:30em}
+
+.letter{position:relative;background:var(--paper);border:1px solid var(--line-soft);border-top:4px solid var(--gold);border-radius:var(--r-paper);
+  padding:56px 56px 48px;box-shadow:var(--shadow-lift);transform:translateY(88px) rotate(-1.5deg);margin:8px 0 0}
+.creds{white-space:nowrap}
+.letter .to,.note .to,.feature .to{text-wrap:balance}
+.letter .lab{font-size:14px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--gold-ink)}
+.letter .to{margin-top:24px!important;font-family:"DM Serif Display",Georgia,serif;font-style:italic;font-size:22px;color:var(--muted)}
+.letter blockquote{margin:16px 0 0;font-family:"DM Serif Display",Georgia,serif;font-size:30px;line-height:1.42;color:var(--navy)}
+.letter .sig{margin-top:32px!important;display:flex;align-items:center;gap:16px;font-family:"DM Serif Display",Georgia,serif;font-style:italic;font-size:24px;color:var(--logo-blue)}
+.letter .sig::before{content:"";width:32px;height:1.5px;background:var(--gold)}
+
+/* SHARE */
+.share{background:var(--paper);position:relative;z-index:1;padding:128px 0 120px;border-top:1px solid var(--line-soft)}
+.share-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px;align-items:start;margin-top:0}
+.share-intro{position:sticky;top:120px}
+.share-intro h2{margin-bottom:40px}
+.types{border:0;margin:0;padding:0;min-width:0}
+.type{position:relative;display:grid;grid-template-columns:24px 1fr 24px;gap:16px;align-items:start;padding:20px 20px;border:1px solid transparent;border-bottom-color:var(--line-soft);cursor:pointer;border-radius:var(--r-ui);transition:background .15s,border-color .15s}
+.type:hover{background:var(--cream)}
+.type input{position:absolute;opacity:0;width:1px;height:1px}
+.type .ico{width:24px;height:24px;color:var(--logo-blue);margin-top:2px}
+.type .t{display:block;font-weight:600;font-size:19px;color:var(--navy);line-height:1.35}
+.type .h{display:block;font-size:17px;color:var(--muted);line-height:1.5;margin-top:4px}
+.type .dot{width:22px;height:22px;border-radius:50%;border:2px solid #8995A6;margin-top:3px;display:grid;place-items:center}
+.type:has(input:checked){background:var(--ice);border-color:var(--navy)}
+.type:has(input:checked) .dot{border-color:var(--navy)}
+.type:has(input:checked) .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--navy)}
+.type:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+
+.formcard{background:var(--cream);border:1px solid var(--line-soft);border-radius:var(--r-ui);padding:48px}
+.fields{display:grid;gap:24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field label,.field .label{font-size:17px;font-weight:600;color:var(--navy)}
+.field .opt{font-weight:400;color:var(--muted)}
+.field .hint{font-size:16px;color:var(--muted);line-height:1.5}
+.field input,.field select,.field textarea{font:inherit;font-size:18px;color:var(--text);background:#fff;border:1.5px solid #9AA6B5;border-radius:var(--r-ui);padding:14px 16px;min-height:56px;width:100%}
+.field textarea{min-height:200px;resize:vertical;line-height:1.6;font-family:"DM Serif Display",Georgia,serif;font-size:21px}
+.field select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding-right:44px}
+.field input::placeholder,.field textarea::placeholder{color:#6B7889}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--err);border-width:2.5px}
+.msg-foot{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.counter{font-size:16px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ferr{font-size:16px;font-weight:600;color:var(--err)}
+.media-pick{display:flex;flex-direction:column;gap:12px}
+.media-pick input[type=file]{min-height:0;padding:14px;background:#fff;cursor:pointer}
+.media-prev{display:none;position:relative;max-width:420px}
+.media-prev.on{display:block}
+.media-prev img,.media-prev video{width:100%;max-height:300px;object-fit:cover;border-radius:var(--r-ui);border:1.5px solid #9AA6B5;background:#0C1F3F}
+.note-media{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin:16px 0 0;background:#0C1F3F}
+.consent{display:grid;grid-template-columns:28px 1fr;gap:16px;align-items:start;padding:20px;background:#fff;border:1.5px solid #9AA6B5;border-radius:var(--r-ui);cursor:pointer}
+.consent input{width:24px;height:24px;min-height:0;padding:0;border:0;margin:2px 0 0;accent-color:var(--navy);cursor:pointer;box-shadow:none!important}
+.consent span{font-size:18px;font-weight:500;color:var(--text)}
+.consent.invalid{border-color:var(--err);box-shadow:0 0 0 1px var(--err)}
+.summary{background:#fff;border:2px solid var(--err);border-left-width:6px;border-radius:var(--r-ui);padding:20px 24px}
+.summary p{font-weight:600;color:var(--err)}
+.summary ul{margin:8px 0 0 20px;padding:0}
+.summary li{font-size:17px;margin:4px 0;list-style:disc}
+.summary a{color:var(--err)}
+.submit-row{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.fine{font-size:16px;color:var(--muted);line-height:1.6;max-width:36em}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn[disabled]{opacity:.6;cursor:default}
+
+.done{text-align:left;padding:8px 0}
+.done .mark{width:56px;height:56px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;margin-bottom:24px}
+.done .mark .ico{width:28px;height:28px;stroke-width:2.2}
+.done h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:36px;line-height:1.15;color:var(--navy);margin:0 0 16px}
+.done p{font-size:19px}
+.draft{margin-top:24px!important;display:inline-flex;gap:10px;align-items:center;padding:10px 16px;border:1.5px dashed var(--gold-ink);border-radius:var(--r-ui);font-size:16px;font-weight:600;color:var(--gold-ink);background:#fff}
+.again{margin-top:24px}
+.again button{background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
+
+/* WALL */
+.wall{background:var(--cream);padding:120px 0 128px}
+.wall-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:80px;align-items:end;margin-bottom:48px}
+.wall-head .lede{margin-top:24px!important}
+.counts{font-size:17px;color:var(--muted);line-height:1.7}
+.counts .ci{white-space:nowrap}
+.counts b{color:var(--navy);font-weight:700}
+.counts .sep{margin:0 8px 0 0;color:#9AA6B5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 48px;padding:0;list-style:none}
+.chip{font:600 17px/1 Inter,sans-serif;min-height:48px;padding:0 20px;border-radius:var(--r-ui);border:1.5px solid #9AA6B5;background:transparent;color:var(--navy);cursor:pointer;transition:background .15s,border-color .15s}
+.chip:hover{border-color:var(--navy);background:#fff}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+
+.feature{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:64px;background:var(--paper);border:1px solid var(--line-soft);border-left:4px solid var(--gold);border-radius:var(--r-paper);padding:56px;box-shadow:var(--shadow);margin-bottom:32px}
+.feature .body{font-family:"DM Serif Display",Georgia,serif;font-size:32px;line-height:1.38;color:var(--navy)}
+.feature .side{display:flex;flex-direction:column;gap:24px;justify-content:flex-start;border-left:1px solid var(--line-soft);padding-left:40px}
+.notes{column-count:3;column-gap:32px}
+.notes[data-n="1"]{column-count:1;max-width:560px}
+.notes[data-n="2"]{column-count:2;max-width:800px}
+.note{break-inside:avoid;display:flex;flex-direction:column;gap:16px;background:var(--paper);border:1px solid var(--line-soft);border-radius:var(--r-paper);padding:32px;margin:0 0 32px;box-shadow:var(--shadow)}
+.note.tint{background:var(--paper-ice)}
+.note .top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.tlabel{display:inline-flex;align-items:center;gap:8px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--logo-blue)}
+.giftmark{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--gold-ink);border:1.5px solid var(--gold);border-radius:var(--r-ui);padding:6px 12px;align-self:flex-start}
+.giftmark .ico{width:18px;height:18px}
+.note .sampletag,.feature .sampletag{align-self:flex-start}
+.sampletag{font-size:13px;font-weight:600;color:var(--muted);border:1.5px dashed #8995A6;border-radius:var(--r-ui);padding:4px 10px;letter-spacing:.02em}
+.note .to,.feature .to{font-family:"DM Serif Display",Georgia,serif;font-style:italic;font-size:20px;color:var(--muted)}
+.note .body{font-family:"DM Serif Display",Georgia,serif;font-size:22px;line-height:1.5;color:var(--navy)}
+.note.short .body{font-size:28px;line-height:1.35}
+.who{font-size:17px;color:var(--muted);line-height:1.5;padding-top:16px;border-top:1px solid var(--line-soft)}
+.who b{display:block;color:var(--navy);font-weight:600;font-size:18px}
+.feature .who{border-top:0;padding-top:0}
+.empty{font-size:19px;color:var(--muted);padding:24px 0}
+
+/* GIVE */
+.give{background:var(--ice);padding:120px 0 128px}
+.give-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px;align-items:start}
+.give .lede{margin-bottom:40px!important}
+.give .fine{margin-top:16px!important}
+
+/* responsive */
+@media (max-width:1100px){
+  .notes{column-count:2}
+  .gw-hero-grid,.share-grid,.give-grid{gap:56px}
+  .letter{padding:40px 36px 32px}
+  .letter blockquote{font-size:25px}
+}
+@media (max-width:900px){
+  .boy .wrap{padding:0 24px}
+  .gw-hero{padding:72px 0 64px}
+  .gw-hero-grid,.share-grid,.give-grid,.wall-head{grid-template-columns:minmax(0,1fr);gap:48px}
+  .letter{transform:none;margin:0}
+  .aud{margin-bottom:0!important}
+  .share{padding:72px 0}
+  .share-intro{position:static}
+  .share-intro h2{margin-bottom:24px}
+  .wall,.give{padding:72px 0}
+  .wall-head{gap:24px;margin-bottom:32px}
+  .feature{grid-template-columns:1fr;gap:24px;padding:36px}
+  .feature .side{border-left:0;padding-left:0;border-top:1px solid var(--line-soft);padding-top:24px}
+  .feature .body{font-size:26px}
+  .give-grid{gap:24px}
+}
+@media (max-width:700px){
+  .notes,.notes[data-n="2"]{column-count:1}
+}
+@media (max-width:560px){
+  .boy{font-size:18px}
+  .boy .wrap{padding:0 16px}
+  .boy h1{font-size:56px}
+  .gw-hero h1{font-size:40px}
+  .boy h2{font-size:38px}
+  .lede{font-size:19px}
+  .gw-hero{padding:56px 0}
+  .gw-hero-actions{flex-direction:column;align-items:stretch;gap:8px}
+  .gw-hero-actions .tlink{justify-content:center}
+  .letter{padding:32px 24px 28px}
+  .letter .lab{font-size:13px;letter-spacing:.08em}
+  .letter blockquote{font-size:23px}
+  .two{grid-template-columns:1fr}
+  .formcard{padding:24px 16px;border-radius:var(--r-ui)}
+  .type{padding:16px 12px;gap:12px}
+  .note{padding:24px}
+  .note.short .body{font-size:25px}
+  .feature{padding:28px 24px}
+  .give .btn,.submit-row .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="announcement-banner" id="announcementBanner">
+    <div class="container">
+      <span class="banner-text">
+        <strong>The PAWSIC Skin Failure Codes Position Paper</strong>: add your endorsement in support of ICD-10-CM diagnostic codes for skin failure.
+        <a href="https://pawsic.org/skin-failure-position-paper/read/">Endorse the Position Paper &rarr;</a>
+      </span>
+      <button class="banner-close" aria-label="Dismiss banner">&times;</button>
+    </div>
+  </div>
+  <nav class="utility-bar" aria-label="Utility navigation">
+    <div class="container">
+      <a href="/" class="utility-logo">
+        <picture><source srcset="/images/pawsic-logo.webp" type="image/webp"><img src="/images/pawsic-logo.png" alt="PAWSIC icon" class="logo-icon" width="80" height="62"></picture>
+        <span class="logo-text">
+          <span class="logo-name">PAWSIC</span>
+          <span class="logo-tagline">Post-Acute Wound &amp; Skin Integrity Council</span>
+        </span>
+      </a>
+      <div class="utility-links">
+        <a href="/patients/" class="utility-link v2-patient-link">
+          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          Patients &amp; Caregivers
+        </a>
+        <a href="/resources/pawsic-brochure.pdf" class="utility-link" target="_blank" rel="noopener noreferrer">Download Brochure</a>
+        <a href="https://memberships.pawsic.org/login/" class="utility-link" target="_blank" rel="noopener noreferrer">Member Login</a>
+        <a href="https://memberships.pawsic.org/register/free/" class="utility-link utility-join" target="_blank" rel="noopener noreferrer">Join Free</a>
+        <a href="/shop/" class="utility-link utility-shop">Donate by Shopping</a>
+        <a href="https://donate.stripe.com/dRm8wQ1mC3oE8Ef8p7c7u0m" class="utility-link utility-donate" target="_blank" rel="noopener noreferrer">Donate ♥</a>
+      </div>
+    </div>
+  </nav>
+
+  <nav class="main-nav" aria-label="Main navigation">
+    <div class="container">
+      <a href="https://memberships.pawsic.org/login/" class="mobile-login-icon" aria-label="Member Login" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li class="mobile-nav-utility mobile-patients-link"><a href="/patients/">Patients &amp; Caregivers</a></li>
+        <li>
+          <a href="/about/" class="has-dropdown" aria-haspopup="true" aria-expanded="false">About Us <span class="dropdown-arrow" aria-hidden="true"></span></a>
+          <ul class="dropdown">
+            <li><a href="/about/">About PAWSIC</a></li>
+            <li><a href="/board/">The Board</a></li>
+            <li><a href="/advisory/">Advisory Committee</a></li>
+            <li><a href="/volunteer-leaders/">Volunteer Leaders</a></li>
+            <li><a href="/who-is-pawsic/">Who is PAWSIC?</a></li>
+            <li><a href="/services/">Services</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="/events/" class="has-dropdown" aria-haspopup="true" aria-expanded="false">Events <span class="dropdown-arrow" aria-hidden="true"></span></a>
+          <ul class="dropdown">
+            <li><a href="/events/">Upcoming Events</a></li>
+            <li><a href="/webinars/">Webinars</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="/press-releases/" class="has-dropdown" aria-haspopup="true" aria-expanded="false">News &amp; Insights <span class="dropdown-arrow" aria-hidden="true"></span></a>
+          <ul class="dropdown">
+            <li><a href="/press-releases/">Press Releases</a></li>
+            <li><a href="/in-the-news/">In the News</a></li>
+            <li><a href="/insights/">Clinical Insights</a></li>
+          </ul>
+        </li>
+        <li class="nav-podcast"><a href="/podcast/"><svg class="nav-podcast-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>Podcast</a></li>
+        <li><a href="/resources/">Resources</a></li>
+        <li>
+          <a href="/programs/" class="has-dropdown" aria-haspopup="true" aria-expanded="false">Courses <span class="dropdown-arrow" aria-hidden="true"></span></a>
+          <ul class="dropdown">
+            <li><a href="/programs/">All Courses</a></li>
+            <li><a href="/cna/">For CNAs: Skin in the Game</a></li>
+            <li><a href="/ostomy-101/">Ostomy 101: Free Course</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="/community/" class="has-dropdown" aria-haspopup="true" aria-expanded="false">Community <span class="dropdown-arrow" aria-hidden="true"></span></a>
+          <ul class="dropdown">
+            <li><a href="/community/#forums">Forums</a></li>
+            <li class="has-sub-dropdown"><a href="/community/#sig-spaces" class="has-sub-arrow">Shared Interest Groups (SIG) <span class="sub-arrow" aria-hidden="true"></span></a><ul class="sub-dropdown"><li><a href="/community/skin-failure-sig/">Skin Failure SIG</a></li></ul></li>
+            <li><a href="/skin-failure-position-paper/read/">Endorse the Position Paper</a></li>
+            <li><a href="/testimonials/">Member Spotlights</a></li>
+          </ul>
+        </li>
+        <li><a href="/membership/">Membership</a></li>
+        <li><a href="/sponsors/">Sponsorship</a></li>
+        <li class="mobile-nav-utility mobile-podcast-item"><a href="/podcast/"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg> Listen to Our Podcast</a></li>
+        <li class="mobile-nav-utility mobile-brochure-link"><a href="/resources/pawsic-brochure.pdf" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download Brochure</a></li>
+        <li class="mobile-nav-utility mobile-login-link"><a href="https://memberships.pawsic.org/login/" target="_blank" rel="noopener noreferrer">Member Login</a></li>
+        <li class="mobile-nav-utility mobile-join-item"><a href="https://memberships.pawsic.org/register/free/" target="_blank" rel="noopener noreferrer">Join PAWSIC Free &rarr;</a></li>
+        <li class="mobile-nav-utility mobile-shop-item"><a href="/shop/">Donate by Shopping</a></li>
+        <li class="mobile-nav-utility mobile-donate-item"><a href="https://donate.stripe.com/dRm8wQ1mC3oE8Ef8p7c7u0m" target="_blank" rel="noopener noreferrer">Donate ♥</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="mobile-overlay"></div>
+
+<main id="main-content" class="boy">
+
+<!-- HERO -->
+<section class="gw-hero" aria-labelledby="heroTitle">
+  <div class="wrap gw-hero-grid">
+    <div>
+      <p class="kicker">The PAWSIC Gratitude Wall</p>
+      <h1 id="heroTitle">I never got to say thank&nbsp;you. <em>Now you&nbsp;can.</em></h1>
+      <p class="lede">Most of us go home and never get to thank the nurse, doctor or aide who fought for us. This is the place to say it, and to pass that care on.</p>
+      <div class="gw-hero-actions">
+        <a class="btn" href="#share">Add your thank-you</a>
+        <a class="tlink" href="#wall">Read the wall</a>
+      </div>
+      <p class="aud">For patients, caregivers, families and the clinicians who care for them.</p>
+    </div>
+    <figure class="letter" aria-label="A featured note from the wall" style="margin-left:0;margin-right:0">
+      <p class="lab">A thank-you, and a gift in her name</p>
+      <p class="to">To Crystal J. Stamps, <span class="creds">MSN, APRN, CNM, PMHNP-BC</span></p>
+      <blockquote>&ldquo;When I was giving birth, you fought for me to get the best care. You saved me and my baby. In your name, I am giving to PAWSIC so clinicians like you can get their education for free.&rdquo;</blockquote>
+      <figcaption class="sig">Dahlia, a grateful mom</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- SHARE -->
+<section class="share" id="share" aria-labelledby="shareTitle">
+  <div class="wrap">
+    <form id="noteForm" class="share-grid" novalidate>
+      <div class="share-intro">
+        <p class="kicker">Your turn</p>
+        <h2 id="shareTitle">What would you like to share?</h2>
+        <fieldset class="types" aria-labelledby="shareTitle">
+          <legend class="sr-only">Choose what you would like to share</legend>
+          <label class="type">
+            <input type="radio" name="type" value="thank-you" checked>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>
+            <span><span class="t">A thank-you</span><span class="h">Thank a nurse, doctor, therapist, aide or any clinician by name.</span></span>
+            <span class="dot" aria-hidden="true"></span>
+          </label>
+          <label class="type">
+            <input type="radio" name="type" value="story">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-story"/></svg>
+            <span><span class="t">A story</span><span class="h">Tell us what happened and who was there for you.</span></span>
+            <span class="dot" aria-hidden="true"></span>
+          </label>
+          <label class="type">
+            <input type="radio" name="type" value="pledge">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pledge"/></svg>
+            <span><span class="t">A pledge</span><span class="h">Promise to do something good because someone was good to you.</span></span>
+            <span class="dot" aria-hidden="true"></span>
+          </label>
+          <label class="type">
+            <input type="radio" name="type" value="good-deed">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-deed"/></svg>
+            <span><span class="t">A good deed</span><span class="h">Something you already did to help someone else.</span></span>
+            <span class="dot" aria-hidden="true"></span>
+          </label>
+          <label class="type">
+            <input type="radio" name="type" value="gift">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gift"/></svg>
+            <span><span class="t">A gift in their name</span><span class="h">You gave to PAWSIC, or to any cause, in a clinician's honor.</span></span>
+            <span class="dot" aria-hidden="true"></span>
+          </label>
+        </fieldset>
+      </div>
+
+      <div class="formcard">
+        <div class="fields" id="formFields">
+          <div class="summary" id="errSummary" tabindex="-1" hidden>
+            <p>Please check these before you send:</p>
+            <ul id="errList"></ul>
+          </div>
+
+          <div class="two">
+            <div class="field">
+              <label for="fName">Your first name</label>
+              <input id="fName" name="name" autocomplete="given-name" required maxlength="40" aria-describedby="err-fName">
+              <p class="ferr" id="err-fName" hidden></p>
+            </div>
+            <div class="field">
+              <label for="fPlace">City and state <span class="opt">(optional)</span></label>
+              <input id="fPlace" name="place" autocomplete="address-level2" maxlength="60" placeholder="e.g. Dayton, OH">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fRole">I am a <span class="opt">(optional)</span></label>
+            <select id="fRole" name="role">
+              <option value="">Choose one</option>
+              <option value="patient">Patient</option>
+              <option value="caregiver">Caregiver or family member</option>
+              <option value="clinician">Clinician</option>
+              <option value="other">Someone else</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="fTo">Who are you thanking? <span class="opt">(optional)</span></label>
+            <input id="fTo" name="to" maxlength="80" placeholder="e.g. Maria Lopez, RN" aria-describedby="hint-fTo">
+            <p class="hint" id="hint-fTo">Name and credentials, if you know them.</p>
+          </div>
+
+          <div class="field">
+            <label for="fMsg" id="msgLabel">Your thank-you</label>
+            <textarea id="fMsg" name="body" required maxlength="1000" placeholder="Thank you for..." aria-describedby="err-fMsg msgCount"></textarea>
+            <div class="msg-foot">
+              <p class="ferr" id="err-fMsg" hidden></p>
+              <span class="counter" id="msgCount"><span id="msgNum">0</span> of 1,000 characters</span>
+            </div>
+            <p class="sr-only" id="msgLive" aria-live="polite"></p>
+          </div>
+
+          <div class="field media-pick">
+            <label for="fMedia">Add a photo or a short video <span class="opt">(optional)</span></label>
+            <input id="fMedia" name="media" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm" aria-describedby="hint-fMedia err-fMedia">
+            <p class="hint" id="hint-fMedia">A photo up to 10 MB, or a video up to 25 MB (about one minute recorded on a phone). We review it before it appears.</p>
+            <p class="ferr" id="err-fMedia" hidden></p>
+            <div class="media-prev" id="mediaPrev"></div>
+            <label class="consent" id="mediaConsentBox" for="fMediaConsent" hidden>
+              <input type="checkbox" id="fMediaConsent" name="media_consent" aria-describedby="err-fMediaConsent">
+              <span>Everyone in my photo or video agreed to share it, and it shows no wounds, medical records, wristbands or room numbers.</span>
+            </label>
+            <p class="ferr" id="err-fMediaConsent" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="fEmail">Email <span class="opt">(optional)</span></label>
+            <input id="fEmail" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="hint-fEmail err-fEmail">
+            <p class="hint" id="hint-fEmail">Only so we can let you know when your note is on the wall. Never shown.</p>
+            <p class="ferr" id="err-fEmail" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="consent" id="consentBox" for="fConsent">
+              <input type="checkbox" id="fConsent" name="consent" required aria-describedby="err-fConsent">
+              <span>I am happy for my first name, city and message to appear on this page.</span>
+            </label>
+            <p class="ferr" id="err-fConsent" hidden></p>
+          </div>
+
+          <div class="hp" aria-hidden="true">
+            <label for="fWebsite">Website</label>
+            <input id="fWebsite" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <p class="ferr" id="sendErr" role="alert" hidden></p>
+
+          <div class="submit-row">
+            <button class="btn" type="submit" id="submitBtn">Add my thank-you</button>
+            <p class="fine">A person at PAWSIC reads every note before it appears. Please share only your own story, and leave out private health details about anyone else. Notes are personal experiences, not medical advice.</p>
+          </div>
+        </div>
+
+        <div class="done" id="doneBox" tabindex="-1" hidden>
+          <div class="mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></div>
+          <h3>Thank you.</h3>
+          <p>Your note is in. We read every one before it goes on the wall.</p>
+          <p class="draft" id="draftNote" hidden>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+            Draft preview: this form is not connected yet
+          </p>
+          <p class="again"><button type="button" class="tlink" id="againBtn">Write another note</button></p>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- WALL -->
+<section class="wall" id="wall" aria-labelledby="wallTitle">
+  <div class="wrap">
+    <div class="wall-head">
+      <div>
+        <p class="kicker">The wall</p>
+        <h2 id="wallTitle">The good keeps going.</h2>
+        <p class="lede">Every note here started with one person who showed up for someone else.</p>
+      </div>
+      <p class="counts" id="counts" aria-live="polite"></p>
+    </div>
+    <ul class="chips" role="list" aria-label="Filter the notes">
+      <li><button type="button" class="chip" data-f="all" aria-pressed="true">All</button></li>
+      <li><button type="button" class="chip" data-f="thank-you" aria-pressed="false">Thank-yous</button></li>
+      <li><button type="button" class="chip" data-f="story" aria-pressed="false">Stories</button></li>
+      <li><button type="button" class="chip" data-f="pledge" aria-pressed="false">Pledges</button></li>
+      <li><button type="button" class="chip" data-f="good-deed" aria-pressed="false">Good deeds</button></li>
+      <li><button type="button" class="chip" data-f="gift" aria-pressed="false">Gifts</button></li>
+    </ul>
+    <div id="featureSlot"></div>
+    <div class="notes" id="notes"></div>
+    <p class="empty" id="emptyMsg" hidden>No notes of this kind yet. <a class="tlink" href="#share">Yours could be the first.</a></p>
+  </div>
+</section>
+
+<!-- GIVE -->
+<section class="give" aria-labelledby="giveTitle">
+  <div class="wrap give-grid">
+    <div>
+      <p class="kicker">Pass it on</p>
+      <h2 id="giveTitle">Give in their name.</h2>
+    </div>
+    <div>
+      <p class="lede">A gift to PAWSIC in honor of your clinician helps us offer wound care education at no cost to the people who do this work every day. Give, then come back and tell us whose name it is in.</p>
+      <a class="btn" href="https://donate.stripe.com/dRm8wQ1mC3oE8Ef8p7c7u0m" target="_blank" rel="noopener">
+        Give in their name
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+      <p class="fine">PAWSIC is a 501(c)(6) nonprofit. Gifts are not tax deductible.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- one icon family: 24px grid, 1.75 stroke, round caps -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-story" viewBox="0 0 24 24"><path d="M3 5.5c2.5-1.2 5.5-1.2 9 1 3.5-2.2 6.5-2.2 9-1V19c-2.5-1.2-5.5-1.2-9 1-3.5-2.2-6.5-2.2-9-1z"/><path d="M12 6.5V20"/></symbol>
+  <symbol id="i-pledge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 12h9M13 8.5l3.5 3.5-3.5 3.5"/></symbol>
+  <symbol id="i-deed" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M3 7h18v3H3zM12 7v13"/><path d="M12 7c-1.2-2.6-4.8-3.2-4.8-1 0 1 1.2 1 4.8 1zM12 7c1.2-2.6 4.8-3.2 4.8-1 0 1-1.2 1-4.8 1z"/></symbol>
+</svg>
+
+<!-- Fallback copy of stories.json so the wall also renders from file:// or if the fetch fails. Keep in sync with stories.json. -->
+<script type="application/json" id="storiesFallback">
+[
+ {
+  "type": "thank-you",
+  "to": "Crystal J. Stamps, MSN, APRN, CNM, PMHNP-BC",
+  "body": "When I was giving birth, you fought for me to get the best care. You saved me and my baby. In your name, I am giving to PAWSIC so clinicians like you can get their education for free.",
+  "name": "Dahlia",
+  "place": "",
+  "role": "A grateful mom",
+  "gift": true,
+  "featured": true,
+  "sample": false
+ }
+]
+</script>
+
+<footer class="site-footer">
+    <div class="container">
+      <style>.footer-newsletter { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1.75rem 2rem; margin-bottom: 2.75rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; } .footer-newsletter-text h3 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 1.6rem; color: #fff; margin: 0 0 0.35rem; } .footer-newsletter-text p { font-size: 0.92rem; line-height: 1.55; margin: 0; color: rgba(255,255,255,0.72); max-width: 34rem; } .footer-newsletter-form { display: flex; gap: 0.6rem; flex: 0 1 26rem; position: relative; } .footer-newsletter-form input[type=email] { flex: 1; min-width: 0; font: inherit; font-size: 1rem; padding: 0.85rem 1rem; border: 1.5px solid rgba(255,255,255,0.2); border-radius: 10px; background: #fff; color: var(--text-dark); } .footer-newsletter-form input[type=email]:focus { outline: none; border-color: var(--blue-bright); box-shadow: 0 0 0 3px rgba(56,182,255,0.3); } .footer-newsletter-form button { font: inherit; font-size: 1rem; font-weight: 700; padding: 0.85rem 1.4rem; border: 0; border-radius: 10px; background: var(--gold); color: var(--navy); cursor: pointer; transition: filter 0.2s var(--ease); } .footer-newsletter-form button:hover, .footer-newsletter-form button:focus-visible { filter: brightness(1.08); } .visually-hidden-fn { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } @media (max-width: 820px) { .footer-newsletter { flex-direction: column; align-items: stretch; padding: 1.5rem 1.25rem; gap: 1.1rem; } .footer-newsletter-form { flex-basis: auto; } } @media (max-width: 420px) { .footer-newsletter-form { flex-direction: column; } } .page-newsletter .footer-newsletter { display: none; } @media print { .footer-newsletter { display: none; } }</style>
+      <div class="footer-newsletter">
+        <div class="footer-newsletter-text">
+          <h3>Get the PAWSIC newsletter</h3>
+          <p>Monthly clinical insights, CE announcements, and community news. About one email a month; unsubscribe anytime.</p>
+        </div>
+        <form class="footer-newsletter-form" action="https://pawsic.us11.list-manage.com/subscribe/post?u=3672b766f800144567b7aebbb&amp;id=bddbd43ac2" method="post" target="_blank">
+          <label for="footer-nl-email" class="visually-hidden-fn">Email address</label>
+          <input type="email" name="EMAIL" id="footer-nl-email" required placeholder="you@example.com" autocomplete="email">
+          <!-- Mailchimp bot-prevention field: do not remove -->
+          <div style="position:absolute;left:-5000px;" aria-hidden="true"><input type="text" name="b_3672b766f800144567b7aebbb_bddbd43ac2" tabindex="-1" value=""></div>
+          <button type="submit" name="subscribe">Subscribe</button>
+        </form>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="footer-logo" aria-label="PAWSIC home" style="text-decoration:none;color:inherit;">
+            <img src="/images/pawsic-logo.png" alt="PAWSIC" class="logo-icon">
+            <span class="logo-text">
+              <span class="logo-name">PAWSIC</span>
+              <span class="logo-tagline">Post-Acute Wound &amp; Skin Integrity Council</span>
+            </span>
+          </a>
+          <p>Post-Acute Wound &amp; Skin Integrity Council, a 501(c)(6) nonprofit uniting wound care professionals through education, community, and advocacy.</p>
+          <div class="social-links">
+            <a href="https://www.facebook.com/pawsic.org" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="https://www.instagram.com/pawsic_org/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="https://www.linkedin.com/company/pawsic" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="https://www.tiktok.com/@pawsic.org" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="white" stroke="none"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.52a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.19 8.19 0 0 0 4.76 1.52V6.8a4.84 4.84 0 0 1-1-.11z"/></svg></a>
+            <a href="https://www.youtube.com/@PAWSIC-Team" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="white" stroke="none"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+            <a href="https://x.com/PAWSIC1" aria-label="X" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="white" stroke="none"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
+          <a href="/podcast/" class="footer-podcast-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg> Listen: Healing by Design Podcast</a>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/about/">About Us</a></li>
+            <li><a href="/board/">The Board</a></li>
+            <li><a href="/membership/">Membership</a></li>
+            <li><a href="/programs/">CE/CME Courses</a></li>
+            <li><a href="/resources/">Resources</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="/community/#forums">Forums</a></li>
+            <li><a href="/community/#sig-spaces">Shared Interest Groups</a></li>
+            <li class="footer-sub-item"><a href="/community/skin-failure-sig/">Skin Failure SIG</a></li>
+            <li class="footer-sub-item"><a href="/skin-failure-position-paper/read/">Endorse the Position Paper</a></li>
+            <li><a href="/events/">Events</a></li>
+            <li><a href="/webinars/">Webinars</a></li>
+            <li><a href="/podcast/">Podcast</a></li>
+            <li><a href="/contact/">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="/sponsors/">Become a Sponsor</a></li>
+            <li><a href="https://donate.stripe.com/dRm8wQ1mC3oE8Ef8p7c7u0m" target="_blank" rel="noopener noreferrer">Donate</a></li>
+            <li><a href="/shop/">Donate by Shopping</a></li>
+            <li><a href="https://memberships.pawsic.org/login/" target="_blank" rel="noopener noreferrer">Member Login</a></li>
+            <li><a href="/press-releases/">Press Releases</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-row">
+          <span>&copy; 2026 PAWSIC. All Rights Reserved. Donations/sponsorships are not tax deductible.</span>
+          <div class="footer-legal">
+          <a href="/privacy-policy/">Privacy Policy</a>
+          <a href="/disclaimers/">Website Disclaimer</a>
+          <a href="/disclaimers/#resource-disclaimer">Resource Disclaimer</a>
+          <a href="/accessibility/">Accessibility</a>
+          </div>
+        </div>
+        <p class="footer-credit">Website built and designed with care by <a href="https://aipowereddahlia.com/" target="_blank" rel="noopener noreferrer">AI Powered Dahlia</a></p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+// Gratitude Worker (brands/PAWSIC/automations/gratitude-worker), live since 2026-11-10.
+// Set to '' to put the form back in draft mode (sends nothing). The Worker only accepts posts from https://pawsic.org.
+const GW_API = 'https://pawsic-gratitude.executiveteam-168.workers.dev';
+const SUBMIT_ENDPOINT = GW_API ? GW_API + '/submit' : '';
+
+(function(){
+  const $ = id => document.getElementById(id);
+  const TYPES = {
+    'thank-you': {tag:'Thank-you', label:'Your thank-you', ph:'Thank you for...', btn:'Add my thank-you', one:'thank-you', many:'thank-yous', icon:'i-heart'},
+    'story':     {tag:'Story', label:'Your story', ph:'It started when...', btn:'Share my story', one:'story', many:'stories', icon:'i-story'},
+    'pledge':    {tag:'Pledge', label:'Your pledge', ph:'Because I was helped, I will...', btn:'Make my pledge', one:'pledge', many:'pledges', icon:'i-pledge'},
+    'good-deed': {tag:'Good deed', label:'Your good deed', ph:'This week I...', btn:'Share my good deed', one:'good deed', many:'good deeds', icon:'i-deed'},
+    'gift':      {tag:'Gift in their name', label:'Tell us about your gift', ph:'In honor of...', btn:'Add my gift', one:"gift in someone's name", many:"gifts in someone's name", icon:'i-gift'}
+  };
+  const ROLES = {patient:'Patient', caregiver:'Caregiver or family member', clinician:'Clinician', other:''};
+
+  /* ---------- form: type picker ---------- */
+  const form = $('noteForm');
+  function currentType(){ const r = form.querySelector('input[name="type"]:checked'); return r ? r.value : 'thank-you'; }
+  function applyType(){
+    const t = TYPES[currentType()];
+    $('msgLabel').textContent = t.label;
+    $('fMsg').placeholder = t.ph;
+    $('submitBtn').textContent = t.btn;
+  }
+  form.querySelectorAll('input[name="type"]').forEach(r => r.addEventListener('change', applyType));
+  applyType();
+
+  /* ---------- form: counter ---------- */
+  const msg = $('fMsg');
+  function count(){
+    const n = msg.value.length;
+    $('msgNum').textContent = n.toLocaleString('en-US');
+    const left = 1000 - n;
+    $('msgLive').textContent = left <= 100 ? left + ' characters left' : '';
+  }
+  msg.addEventListener('input', count); count();
+
+  /* ---------- form: photo or video ---------- */
+  const MEDIA_TYPES = {'image/jpeg':'image','image/png':'image','image/webp':'image','video/mp4':'video','video/quicktime':'video','video/webm':'video'};
+  const MEDIA_MAX = {image: 10e6, video: 25e6};
+  let mediaURL = '';
+  function showMedia(){
+    const f = $('fMedia').files[0], box = $('mediaPrev');
+    if (mediaURL) URL.revokeObjectURL(mediaURL);
+    box.innerHTML = ''; mediaURL = '';
+    $('mediaConsentBox').hidden = !f;
+    if (!f || !MEDIA_TYPES[f.type]) { box.classList.remove('on'); return; }
+    mediaURL = URL.createObjectURL(f);
+    const m = document.createElement(MEDIA_TYPES[f.type] === 'video' ? 'video' : 'img');
+    m.src = mediaURL;
+    if (m.tagName === 'VIDEO') { m.controls = true; m.playsInline = true; m.muted = true; } else m.alt = 'Your chosen photo';
+    box.appendChild(m); box.classList.add('on');
+  }
+  $('fMedia').addEventListener('change', () => { showMedia(); if ($('fMedia').getAttribute('aria-invalid')) validate(); });
+
+  /* ---------- form: validation ---------- */
+  const EMAIL = /^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]{2,}$/;
+  function setErr(id, text){
+    const el = $(id), e = $('err-' + id);
+    if (text){ e.textContent = text; e.hidden = false; el.setAttribute('aria-invalid','true'); }
+    else { e.textContent = ''; e.hidden = true; el.removeAttribute('aria-invalid'); }
+    if (id === 'fConsent') $('consentBox').classList.toggle('invalid', !!text);
+    if (id === 'fMediaConsent') $('mediaConsentBox').classList.toggle('invalid', !!text);
+  }
+  function validate(){
+    const errs = [];
+    const name = $('fName').value.trim();
+    const body = msg.value.trim();
+    const email = $('fEmail').value.trim();
+    const add = (id, text) => { errs.push([id, text]); setErr(id, text); };
+    if (!name) add('fName', 'Please add your first name.'); else setErr('fName');
+    if (!body) add('fMsg', 'Please write your note.'); else if (body.length > 1000) add('fMsg', 'Please keep your note to 1,000 characters.'); else setErr('fMsg');
+    if (email && !EMAIL.test(email)) add('fEmail', 'That email does not look right. Please check it, or leave it blank.'); else setErr('fEmail');
+    if (!$('fConsent').checked) add('fConsent', 'Please tick the box so we can share your note.'); else setErr('fConsent');
+    const mf = $('fMedia').files[0];
+    if (mf){
+      const kind = MEDIA_TYPES[mf.type];
+      if (!kind) add('fMedia', 'Please choose a JPG, PNG or WebP photo, or an MP4, MOV or WebM video.');
+      else if (mf.size > MEDIA_MAX[kind]) add('fMedia', kind === 'video' ? 'That video is over 25 MB. Please trim it to about one minute.' : 'That photo is over 10 MB. Please choose a smaller one.');
+      else setErr('fMedia');
+      if (!$('fMediaConsent').checked) add('fMediaConsent', 'Please confirm everyone in the photo or video agreed to share it.'); else setErr('fMediaConsent');
+    } else { setErr('fMedia'); setErr('fMediaConsent'); }
+    const box = $('errSummary'), list = $('errList');
+    list.innerHTML = '';
+    if (errs.length){
+      errs.forEach(([id, text]) => {
+        const li = document.createElement('li'), a = document.createElement('a');
+        a.href = '#' + id; a.textContent = text;
+        a.addEventListener('click', ev => { ev.preventDefault(); $(id).focus(); });
+        li.appendChild(a); list.appendChild(li);
+      });
+      box.hidden = false; box.setAttribute('role','alert');
+      $(errs[0][0]).focus();
+    } else { box.hidden = true; box.removeAttribute('role'); }
+    return errs.length === 0;
+  }
+  ['fName','fMsg','fEmail'].forEach(id => $(id).addEventListener('blur', () => { if ($(id).getAttribute('aria-invalid')) validate(); }));
+  $('fConsent').addEventListener('change', () => { if ($('fConsent').checked) setErr('fConsent'); });
+
+  function showDone(draft){
+    $('formFields').hidden = true;
+    $('doneBox').hidden = false;
+    $('draftNote').hidden = !draft;
+    $('doneBox').focus();
+    if (window.gtag) gtag('event', 'gratitude_note', {note_type: currentType(), draft: draft ? 1 : 0});
+  }
+  $('againBtn').addEventListener('click', () => {
+    form.reset(); applyType(); count(); showMedia();
+    $('doneBox').hidden = true; $('formFields').hidden = false; $('fName').focus();
+  });
+
+  form.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    $('sendErr').hidden = true;
+    if (!validate()) return;
+    if ($('fWebsite').value) { showDone(!SUBMIT_ENDPOINT); return; }   // honeypot: quietly do nothing
+    const payload = {
+      type: currentType(), name: $('fName').value.trim(), place: $('fPlace').value.trim(),
+      role: $('fRole').value, to: $('fTo').value.trim(), body: msg.value.trim(),
+      email: $('fEmail').value.trim(), consent: true, website: $('fWebsite').value,
+      media_consent: $('fMediaConsent').checked,
+      page: location.pathname, submitted_at: new Date().toISOString()
+    };
+    if (!SUBMIT_ENDPOINT) { showDone(true); return; }
+    const btn = $('submitBtn'), label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Sending...';
+    try {
+      const mf = $('fMedia').files[0];
+      let r;
+      if (mf) {
+        btn.textContent = 'Uploading...';
+        const fd = new FormData(); fd.append('data', JSON.stringify(payload)); fd.append('media', mf, mf.name);
+        r = await fetch(SUBMIT_ENDPOINT, {method:'POST', body: fd});
+      } else r = await fetch(SUBMIT_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)});
+      if (!r.ok) throw new Error('status ' + r.status);
+      showDone(false);
+    } catch (e) {
+      const s = $('sendErr');
+      s.textContent = 'Sorry, your note did not go through. Please try again in a moment. Your words are still here.';
+      s.hidden = false;
+    } finally { btn.disabled = false; btn.textContent = label; }
+  });
+
+  /* ---------- wall ---------- */
+  let stories = [];
+  let filter = 'all';
+  const isGift = s => s.type === 'gift' || s.gift === true;
+  const matches = s => filter === 'all' || (filter === 'gift' ? isGift(s) : s.type === filter);
+
+  function el(tag, cls, text){ const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function icon(id){ const ns = 'http://www.w3.org/2000/svg'; const s = document.createElementNS(ns,'svg'); s.setAttribute('class','ico'); s.setAttribute('viewBox','0 0 24 24'); s.setAttribute('aria-hidden','true'); const u = document.createElementNS(ns,'use'); u.setAttribute('href','#'+id); s.appendChild(u); return s; }
+  function roleText(r){ if (!r) return ''; return Object.prototype.hasOwnProperty.call(ROLES, r) ? ROLES[r] : r; }
+
+  function topRow(s){
+    const top = el('div','top');
+    const t = TYPES[s.type] || TYPES['thank-you'];
+    const lab = el('span','tlabel'); lab.appendChild(icon(t.icon)); lab.appendChild(document.createTextNode(t.tag));
+    top.appendChild(lab);
+    return top;
+  }
+  function whoBlock(s){
+    const w = el('p','who');
+    w.appendChild(el('b', null, s.name || 'A friend of PAWSIC'));
+    const meta = [roleText(s.role), s.place].filter(Boolean).join(' · ');
+    if (meta) w.appendChild(document.createTextNode(meta));
+    return w;
+  }
+  /* "Name, CRED, CRED": keep the credential list together so it wraps after the name, not mid-list */
+  function toLine(to){
+    const p = el('p','to'), i = to.indexOf(', ');
+    const rest = i > 0 ? to.slice(i + 2) : '';
+    if (rest && rest.length <= 32 && /^[A-Z]/.test(rest)) {
+      p.appendChild(document.createTextNode('To ' + to.slice(0, i + 2)));
+      p.appendChild(el('span','creds', rest));
+    } else p.textContent = 'To ' + to;
+    return p;
+  }
+  function mediaEl(s){
+    if (!s.media || !s.media.url || !/^https:\/\//.test(s.media.url)) return null;
+    if (s.media.kind === 'video'){ const v = el('video','note-media'); v.src = s.media.url; v.controls = true; v.playsInline = true; v.preload = 'metadata'; return v; }
+    const i = el('img','note-media'); i.src = s.media.url; i.alt = 'Photo shared by ' + (s.name || 'the writer'); i.loading = 'lazy'; return i;
+  }
+  function giftMark(){ const g = el('span','giftmark'); g.appendChild(icon('i-gift')); g.appendChild(document.createTextNode('Gift in her name')); return g; }
+
+  function renderFeature(s){
+    const card = el('article','feature');
+    const left = el('div');
+    left.appendChild(topRow(s));
+    if (s.to){ const to = toLine(s.to); to.style.marginTop = '24px'; left.appendChild(to); }
+    const b = el('blockquote','body','“' + s.body + '”'); b.style.margin = '16px 0 0'; left.appendChild(b);
+    const fm = mediaEl(s); if (fm) left.appendChild(fm);
+    const side = el('div','side');
+    side.appendChild(whoBlock(s));
+    if (isGift(s)) side.appendChild(giftMark());
+    if (s.sample) side.appendChild(el('span','sampletag','Sample note, draft only'));
+    card.appendChild(left); card.appendChild(side);
+    return card;
+  }
+  function renderNote(s, i){
+    const short = s.body.length < 110;
+    const card = el('article','note' + (short ? ' short' : '') + (i % 3 === 1 ? ' tint' : ''));
+    card.appendChild(topRow(s));
+    if (s.to) card.appendChild(toLine(s.to));
+    card.appendChild(el('blockquote','body','“' + s.body + '”'));
+    const nm = mediaEl(s); if (nm) card.appendChild(nm);
+    if (s.gift === true && s.type !== 'gift') card.appendChild(giftMark());
+    card.appendChild(whoBlock(s));
+    if (s.sample) card.appendChild(el('span','sampletag','Sample note, draft only'));
+    return card;
+  }
+
+  function renderWall(){
+    const slot = $('featureSlot'), notes = $('notes');
+    slot.innerHTML = ''; notes.innerHTML = '';
+    const shown = stories.filter(matches);
+    const feat = shown.find(s => s.featured);
+    if (feat) slot.appendChild(renderFeature(feat));
+    const rest = shown.filter(s => s !== feat);
+    rest.forEach((s, i) => notes.appendChild(renderNote(s, i)));
+    notes.dataset.n = rest.length >= 3 ? 'many' : String(rest.length);
+    $('emptyMsg').hidden = shown.length > 0;
+  }
+
+  function renderCounts(){
+    const c = {
+      'thank-you': stories.filter(s => s.type === 'thank-you').length,
+      'story': stories.filter(s => s.type === 'story').length,
+      'pledge': stories.filter(s => s.type === 'pledge').length,
+      'good-deed': stories.filter(s => s.type === 'good-deed').length,
+      'gift': stories.filter(isGift).length
+    };
+    const box = $('counts'); box.innerHTML = '';
+    const parts = Object.keys(c).filter(k => c[k] > 0);
+    parts.forEach((k, i) => {
+      if (i) box.appendChild(document.createTextNode(' '));
+      const span = el('span','ci');
+      if (i) { const sep = el('span','sep','·'); sep.setAttribute('aria-hidden','true'); span.appendChild(sep); }
+      span.appendChild(el('b', null, String(c[k])));
+      span.appendChild(document.createTextNode(' ' + (c[k] === 1 ? TYPES[k].one : TYPES[k].many)));
+      box.appendChild(span);
+    });
+    box.hidden = parts.length === 0;
+  }
+
+  document.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', () => {
+    filter = ch.dataset.f;
+    document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === ch)));
+    renderWall();
+  }));
+
+  function useData(data){
+    stories = (Array.isArray(data) ? data : []).filter(s => s && s.body && TYPES[s.type]);
+    renderCounts(); renderWall();
+  }
+  function fallback(){ try { return JSON.parse($('storiesFallback').textContent); } catch (e) { return []; } }
+  useData(fallback());   // paint immediately, then refresh from the live file
+  if (location.protocol !== 'file:') {
+    // Pinned notes come from stories.json; approved visitor notes come from the Worker.
+    const getJson = (u, o) => fetch(u, o).then(r => r.ok ? r.json() : []).catch(() => []);
+    Promise.all([
+      getJson('/gratitude-wall/stories.json', {cache:'no-cache'}),
+      GW_API ? getJson(GW_API + '/stories', {cache:'no-store'}) : Promise.resolve([])
+    ]).then(([pinned, live]) => {
+      const all = [].concat(Array.isArray(pinned) ? pinned : [], Array.isArray(live) ? live : []);
+      if (all.length) useData(all);
+    });
+  }
+})();
+</script>
+<script src="/js/main.js?v=20260929"></script>
+</body>
+</html>
