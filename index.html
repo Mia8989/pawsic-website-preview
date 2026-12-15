@@ -273,6 +273,31 @@
 
   <main id="main-content">
 
+    <!-- ===== HOMEPAGE BANNER SWITCH: the 12 Days calendar shows until December 24, 2026, 12:00 am Eastern; then the snow globe HOLIDAY HERO (in the template below) takes its place by itself.
+         Preview it early: /?banner=holiday. To change the day, edit the date in the BANNER SWITCH script after the 12 Days section. ===== -->
+    <link rel="stylesheet" href="/css/holiday-hero.css?v=20261215">
+    <template id="holidayHeroTpl">
+    <section class="hh" id="holidayHero" aria-labelledby="hh-title">
+      <div class="hh-scene" aria-hidden="true">
+        <div class="hh-photo"><img src="/images/holiday/cozy-window-1920.webp" srcset="/images/holiday/cozy-window-1280.webp 1280w, /images/holiday/cozy-window-1920.webp 1920w" sizes="(max-width:1099px) 150vw, 100vw" width="1920" height="1280" alt="" fetchpriority="high"><canvas></canvas></div>
+        <div class="hh-scrim"></div>
+      </div>
+      <canvas class="hh-globe" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="hh-copy">
+          <p class="hh-kicker hh-in">Happy Holidays from PAWSIC</p>
+          <h1 class="hh-in" id="hh-title">Uniting Around Better <em>Wound Care &amp; Skin Health</em></h1>
+          <p class="hh-sub hh-in">PAWSIC is the council for everyone who cares about wound care and skin health. Clinicians, caregivers, patients, families, industry partners, and students are all welcome.</p>
+          <div class="hh-actions hh-in">
+            <a href="https://memberships.pawsic.org/register/free/" class="hh-join" target="_blank" rel="noopener noreferrer">Join PAWSIC Free <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <a href="/membership/" class="hh-micro hh-in">See CE / CME Membership Options</a>
+        </div>
+      </div>
+      <button type="button" class="hh-shake" aria-label="Shake the PAWSIC snow globe"></button>
+    </section>
+    <script src="/js/holiday-hero.js?v=20261215" defer></script>
+    </template>
     <!-- ===== PAPER LAUNCH HERO (featured ~1 month; restored from commit 51d5fe1d). To revert: delete this style block + section. ===== -->
     <style>
       .paper-launch{position:relative;overflow:hidden;color:#faf8f4;padding:64px 0 72px;background:linear-gradient(270deg,#081428,#0c1f3f,#1e3a6e,#2b7cca,#1e3a6e,#0c1f3f,#081428);background-size:400% 100%;background-position:0% 50%;animation:paperGradient 16s ease-in-out infinite;}
@@ -302,6 +327,11 @@
         f.addEventListener('load',function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.querySelector('main'));}catch(e){}});window.addEventListener('resize',fit);})();
       </script>
     </section>
+    <script>
+      /* BANNER SWITCH: 2026-12-24 00:00 Eastern = 05:00 UTC */
+      (function(){if(Date.now()<Date.UTC(2026,11,24,5)&&!/[?&]banner=holiday(&|$)/.test(location.search))return;
+      var old=document.getElementById('12-days'),t=document.getElementById('holidayHeroTpl');if(old&&t&&t.content)old.replaceWith(document.importNode(t.content,true));})();
+    </script>
 
 
     <!-- ===== HERO (V2: Sarah's simplified copy, single CTA). Temporarily hidden while the Position Paper banner is featured (~1 month). To restore: remove style="display:none;". ===== -->
