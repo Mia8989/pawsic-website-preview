@@ -1,0 +1,41 @@
+/* Holiday homepage hero (Dec 2026). Remove together with js/holiday-hero.js, images/holiday/ and the HOLIDAY HERO block in index.html. */
+.hh{--iw:max(100vw,1290px);position:relative;isolation:isolate;overflow:hidden;color:#fff;background:#0c1f3f;min-height:720px;display:flex;align-items:center}
+.hh-scene{position:absolute;inset:0;z-index:0;overflow:hidden}
+/* the photo is pinned so its window bench always sits 94px above the bottom edge; the 3D globe stands on that bench */
+.hh-photo{position:absolute;right:0;bottom:calc(94px - .1766*var(--iw));width:var(--iw);aspect-ratio:1280/853;transform-origin:60% 73%;will-change:transform}
+.hh-photo img,.hh-photo canvas{position:absolute;inset:0;width:100%;height:100%;display:block;max-width:none}
+.hh-photo canvas{mix-blend-mode:screen}
+.hh-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,31,63,.95) 0%,rgba(12,31,63,.88) 30%,rgba(12,31,63,.45) 48%,rgba(12,31,63,0) 62%)}
+.hh-globe{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:0;transition:opacity 1s ease;pointer-events:none}
+.hh.is-live .hh-globe{opacity:1}
+.hh-shake{position:absolute;z-index:4;border:0;background:none;border-radius:50%;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;display:none}
+.hh.is-live .hh-shake{display:block}
+.hh .container{position:relative;z-index:3;width:100%;pointer-events:none}
+.hh-copy{max-width:520px;padding:64px 0;perspective:900px;pointer-events:auto}
+.hh-kicker{font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-size:32px;line-height:1.2;color:#e8d07a;margin:0 0 16px}
+.hh h1{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:clamp(40px,4.4vw,64px);line-height:1.06;letter-spacing:-.02em;color:#fff;margin:0 0 24px;text-wrap:balance}
+.hh h1 em{font-style:italic;color:#38b6ff}
+.hh-sub{font-size:18px;line-height:1.65;color:#e3eaf4;max-width:27em;margin:0 0 32px;text-wrap:balance}
+.hh-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
+.hh-join{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:#c9a84c;color:#0c1f3f;font-weight:700;font-size:17px;padding:16px 28px;border-radius:8px;text-decoration:none;transition:background .2s}
+.hh-join:hover{background:#e8d07a;color:#0c1f3f}
+.hh-micro{display:inline-block;margin-top:12px;padding:12px 0;font-size:17px;font-weight:500;color:#e3eaf4;text-decoration:underline;text-underline-offset:4px}
+.hh-micro:hover{color:#fff}
+.hh a:focus-visible,.hh button:focus-visible{outline:3px solid #e8d07a;outline-offset:4px}
+/* entrance: each line tips up out of the page in 3D */
+.hh-in{animation:hhIn .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:50% 100%}
+.hh-in:nth-child(2){animation-delay:.12s}.hh-in:nth-child(3){animation-delay:.24s}.hh-in:nth-child(4){animation-delay:.36s}.hh-in:nth-child(5){animation-delay:.48s}
+@keyframes hhIn{from{opacity:0;transform:translateY(32px) rotateX(-38deg)}to{opacity:1;transform:none}}
+@media(min-width:1100px) and (max-width:1279px){.hh-copy{max-width:416px}}
+/* phones and tablets: the cozy scene comes first, then the words */
+@media(max-width:1099px){
+  .hh{--iw:max(900px,150vw);--sh:clamp(312px,58vw,560px);display:block;min-height:0;padding:calc(var(--sh) - 16px) 0 40px}
+  .hh-scene{bottom:auto;height:var(--sh);-webkit-mask-image:linear-gradient(#000 calc(100% - 88px),#0000);mask-image:linear-gradient(#000 calc(100% - 88px),#0000)}
+  .hh-photo{right:auto;left:calc(50% - .66*var(--iw));bottom:calc(56px - .1766*var(--iw))}
+  .hh-scrim{display:none}
+  .hh-copy{max-width:640px;padding:0}
+  .hh-kicker{font-size:24px;margin-bottom:8px}
+  .hh-sub{font-size:17px;max-width:36em}
+}
+@media(max-width:560px){.hh h1{font-size:37px;margin-bottom:16px}.hh-sub{font-size:16px;line-height:1.55;margin-bottom:20px;text-wrap:pretty}.hh-join{width:100%}.hh-actions{gap:8px}}
+@media(prefers-reduced-motion:reduce){.hh-in{animation:none}.hh-globe{transition:none}}

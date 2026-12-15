@@ -273,36 +273,28 @@
 
   <main id="main-content">
 
-    <!-- ===== PAPER LAUNCH HERO (featured ~1 month; restored from commit 51d5fe1d). To revert: delete this style block + section. ===== -->
-    <style>
-      .paper-launch{position:relative;overflow:hidden;color:#faf8f4;padding:64px 0 72px;background:linear-gradient(270deg,#081428,#0c1f3f,#1e3a6e,#2b7cca,#1e3a6e,#0c1f3f,#081428);background-size:400% 100%;background-position:0% 50%;animation:paperGradient 16s ease-in-out infinite;}
-      .paper-launch::before{content:'';position:absolute;top:-15%;right:-5%;width:600px;height:600px;background:radial-gradient(circle,rgba(56,182,255,0.15) 0%,transparent 65%);border-radius:50%;animation:hero-float 16s ease-in-out infinite;z-index:1;pointer-events:none;}
-      .paper-launch::after{content:'';position:absolute;bottom:-20%;left:-8%;width:500px;height:500px;background:radial-gradient(circle,rgba(58,158,143,0.12) 0%,transparent 65%);border-radius:50%;animation:hero-float 12s ease-in-out infinite reverse;z-index:1;pointer-events:none;}
-      .paper-launch .hero-bg-pattern{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:60px 60px;z-index:1;}
-      .paper-launch .paper-layout{position:relative;z-index:2;display:grid;grid-template-columns:1.3fr 0.8fr;gap:80px;align-items:center;}
-      .paper-launch .paper-label{font:600 12px/1.5 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#c9a84c;margin:0 0 24px;}
-      .paper-launch h1{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:clamp(36px,4.2vw,60px);line-height:1.08;letter-spacing:-.025em;color:#faf8f4;margin:0 0 24px;}
-      .paper-launch .paper-summary{font-size:18px;line-height:1.65;color:#dae3ef;max-width:34em;margin:0 0 32px;}
-      .paper-launch .paper-action{display:inline-flex;align-items:center;justify-content:center;gap:16px;background:#c9a84c;color:#0c1f3f;font-weight:700;font-size:16px;padding:16px 24px;border-radius:8px;text-decoration:none;transition:background .2s;}
-      .paper-launch .paper-action:hover{background:#d8bb63;}
-      .paper-launch a:focus-visible{outline:3px solid #38b6ff;outline-offset:5px;}
-      .paper-launch .paper-secondary{display:inline-block;padding:12px 0;color:#dae3ef;text-decoration:underline;text-underline-offset:4px;font-size:14px;margin-top:24px;}
-      .paper-launch .paper-art{max-width:320px;justify-self:center;transform:rotate(2deg);border-radius:24px;box-shadow:0 1px 3px rgba(0,0,0,.34),0 10px 20px rgba(0,0,0,.28),0 30px 60px rgba(0,0,0,.34);transition:transform .35s ease,box-shadow .35s ease;}
-      .paper-launch .paper-art:hover{transform:rotate(2deg) translateY(-6px);box-shadow:0 2px 6px rgba(0,0,0,.34),0 16px 30px rgba(0,0,0,.30),0 44px 80px rgba(0,0,0,.40);}
-      .paper-launch .paper-art img{width:100%;height:auto;display:block;border-radius:24px;}
-      @keyframes paperGradient{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
-      @media(prefers-reduced-motion:reduce){.paper-launch,.paper-launch::before,.paper-launch::after{animation:none;}}
-      @media(max-width:760px){.paper-launch{padding:48px 0;}.paper-launch .paper-layout{grid-template-columns:1fr;gap:40px;}.paper-launch .paper-art{max-width:216px;transform:none;}.paper-launch .paper-summary{font-size:16px;}.paper-launch .paper-label{margin-bottom:16px;}.paper-launch .paper-action{width:100%;}}
-    </style>
-    <section class="paper-launch twelve-days" id="12-days" aria-labelledby="paper-launch-heading" style="padding:0;animation:none;background:#0c1f3f;scroll-margin-top:96px">
-      <h1 id="paper-launch-heading" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">The 12 Days of PAWSIC: a free holiday gift calendar, December 1 to 16</h1>
-      <iframe id="twelveDaysFrame" src="/12-days/" title="The 12 Days of PAWSIC gift calendar" loading="eager" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen style="display:block;width:100%;height:860px;border:0;position:relative;z-index:2"></iframe>
-      <script>
-        (function(){var f=document.getElementById('twelveDaysFrame');function fit(){try{var d=f.contentDocument;if(!d||!d.body)return;var h=d.querySelector('main').offsetHeight;if(h>300&&Math.abs(h-f.offsetHeight)>2)f.style.height=h+'px';}catch(e){}}
-        f.addEventListener('load',function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.querySelector('main'));}catch(e){}});window.addEventListener('resize',fit);})();
-      </script>
+    <!-- ===== HOLIDAY HERO (Dec 2026): standard PAWSIC banner in a cozy window scene with a 3D snow globe. To go back to the standard banner: delete this block (plus css/holiday-hero.css, js/holiday-hero.js, images/holiday/) and remove style="display:none;" from the HERO section below. The JS also forwards old /#12-days links to /12-days/. ===== -->
+    <link rel="stylesheet" href="/css/holiday-hero.css?v=20261215">
+    <section class="hh" id="holidayHero" aria-labelledby="hh-title">
+      <div class="hh-scene" aria-hidden="true">
+        <div class="hh-photo"><img src="/images/holiday/cozy-window-1920.webp" srcset="/images/holiday/cozy-window-1280.webp 1280w, /images/holiday/cozy-window-1920.webp 1920w" sizes="(max-width:1099px) 150vw, 100vw" width="1920" height="1280" alt="" fetchpriority="high"><canvas></canvas></div>
+        <div class="hh-scrim"></div>
+      </div>
+      <canvas class="hh-globe" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="hh-copy">
+          <p class="hh-kicker hh-in">Happy Holidays from PAWSIC</p>
+          <h1 class="hh-in" id="hh-title">Uniting Around Better <em>Wound Care &amp; Skin Health</em></h1>
+          <p class="hh-sub hh-in">PAWSIC is the council for everyone who cares about wound care and skin health. Clinicians, caregivers, patients, families, industry partners, and students are all welcome.</p>
+          <div class="hh-actions hh-in">
+            <a href="https://memberships.pawsic.org/register/free/" class="hh-join" target="_blank" rel="noopener noreferrer">Join PAWSIC Free <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <a href="/membership/" class="hh-micro hh-in">See CE / CME Membership Options</a>
+        </div>
+      </div>
+      <button type="button" class="hh-shake" aria-label="Shake the PAWSIC snow globe"></button>
     </section>
-
+    <script src="/js/holiday-hero.js?v=20261215" defer></script>
 
     <!-- ===== HERO (V2: Sarah's simplified copy, single CTA). Temporarily hidden while the Position Paper banner is featured (~1 month). To restore: remove style="display:none;". ===== -->
     <section class="hero" style="display:none;">
