@@ -273,8 +273,11 @@
 
   <main id="main-content">
 
-    <!-- ===== HOMEPAGE BANNER SWITCH: the 12 Days calendar shows until December 24, 2026, 12:00 am Eastern; then the snow globe HOLIDAY HERO (in the template below) takes its place by itself.
-         Preview it early: /?banner=holiday. To change the day, edit the date in the BANNER SWITCH script after the 12 Days section. ===== -->
+    <!-- ===== HOMEPAGE BANNER SWITCH (dates are Eastern time; the script after the 12 Days section does the swap by itself)
+         until Dec 24, 2026    12 Days calendar
+         Dec 24 to Dec 31      snow globe HOLIDAY HERO (template below)
+         from Jan 1, 2027      NEW YEAR banner for the Gratitude Wall if NEW_YEAR_ON is true, otherwise the standard HERO
+         Preview any of them: /?banner=holiday  /?banner=newyear  /?banner=standard ===== -->
     <link rel="stylesheet" href="/css/holiday-hero.css?v=20261215">
     <template id="holidayHeroTpl">
     <section class="hh" id="holidayHero" aria-labelledby="hh-title">
@@ -297,6 +300,30 @@
       <button type="button" class="hh-shake" aria-label="Shake the PAWSIC snow globe"></button>
     </section>
     <script src="/js/holiday-hero.js?v=20261215" defer></script>
+    </template>
+    <link rel="stylesheet" href="/css/new-year-hero.css?v=20261215b">
+    <template id="newYearHeroTpl">
+    <section class="ny" id="newYearHero" aria-labelledby="ny-title">
+      <div class="ny-scene" aria-hidden="true">
+        <div class="ny-photo"><img src="/images/new-year/morning-window-1920.webp" srcset="/images/new-year/morning-window-1280.webp 1280w, /images/new-year/morning-window-1920.webp 1920w" sizes="(max-width:1099px) 160vw, 100vw" width="1920" height="1280" alt="" fetchpriority="high"><canvas></canvas></div>
+        <div class="ny-scrim"></div>
+      </div>
+      <div class="ny-card" aria-hidden="true">Drink more water<br>Call Mom on Sundays<br>Thank the nurse who stayed with me</div>
+      <canvas class="ny-gl" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="ny-copy">
+          <p class="ny-kicker ny-in">A New Year&rsquo;s resolution</p>
+          <h1 class="ny-in" id="ny-title">This year, I will say <em>thank you.</em></h1>
+          <p class="ny-sub ny-in">Think of the nurse, doctor or aide who showed up for you. Put their name on the PAWSIC Gratitude Wall.</p>
+          <div class="ny-actions ny-in">
+            <a href="/gratitude-wall/#share" class="ny-add">Add your thank-you <span aria-hidden="true">&rarr;</span></a>
+            <a href="/gratitude-wall/#wall" class="ny-read">Read the wall</a>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="ny-turn" aria-label="Turn the page of the resolutions calendar"></button>
+    </section>
+    <script src="/js/new-year-hero.js?v=20261215b" defer></script>
     </template>
     <!-- ===== PAPER LAUNCH HERO (featured ~1 month; restored from commit 51d5fe1d). To revert: delete this style block + section. ===== -->
     <style>
@@ -328,9 +355,17 @@
       </script>
     </section>
     <script>
-      /* BANNER SWITCH: 2026-12-24 00:00 Eastern = 05:00 UTC */
-      (function(){if(Date.now()<Date.UTC(2026,11,24,5)&&!/[?&]banner=holiday(&|$)/.test(location.search))return;
-      var old=document.getElementById('12-days'),t=document.getElementById('holidayHeroTpl');if(old&&t&&t.content)old.replaceWith(document.importNode(t.content,true));})();
+      /* BANNER SWITCH: midnight Eastern = 05:00 UTC */
+      (function(){
+        var NEW_YEAR_ON=false; /* set to true when Dahlia approves the New Year banner */
+        var now=Date.now(),q=(/[?&]banner=(holiday|newyear|standard)(?:&|$)/.exec(location.search)||[])[1];
+        var show=q||(now<Date.UTC(2026,11,24,5)?'':now<Date.UTC(2027,0,1,5)?'holiday':NEW_YEAR_ON?'newyear':'standard');
+        var old=document.getElementById('12-days'),t=document.getElementById(show==='holiday'?'holidayHeroTpl':'newYearHeroTpl');
+        if(!show||!old||!t||!t.content)return;
+        if(show!=='standard'){old.replaceWith(document.importNode(t.content,true));return;}
+        old.remove();window.__standardHero=true;
+        if(location.hash==='#12-days')location.replace('/12-days/'+location.search);
+      })();
     </script>
 
 
@@ -349,6 +384,7 @@
         <span class="hero-microcopy reveal reveal-delay-3"><a href="/membership/">See CE / CME Membership Options</a></span>
       </div>
     </section>
+    <script>if(window.__standardHero)document.querySelector('section.hero').style.display='';</script>
 
     <!-- ===== COMMUNITY PHOTO STRIP ===== -->
     <section class="v2-photo-strip" aria-label="Community photos">

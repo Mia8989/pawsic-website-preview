@@ -1,0 +1,43 @@
+/* New Year homepage hero for the Gratitude Wall (Jan 2027). Files: js/new-year-hero.js, images/new-year/, fonts/caveat-600-latin.woff2 and the NEW YEAR block in index.html. */
+@font-face{font-family:'Caveat NY';font-weight:600;font-display:swap;src:url(/fonts/caveat-600-latin.woff2) format('woff2')}
+.ny{--iw:max(100vw,1290px);position:relative;isolation:isolate;overflow:hidden;color:#0c1f3f;background:#faf8f4;min-height:720px;display:flex;align-items:center}
+.ny-scene{position:absolute;inset:0;z-index:0;overflow:hidden}
+/* the photo is pinned so the window bench always sits at the same height above the bottom edge; the 3D calendar stands on that bench */
+.ny-photo{position:absolute;right:0;bottom:calc(-.056*var(--iw));width:var(--iw);aspect-ratio:1280/853;transform-origin:68% 80%;will-change:transform}
+.ny-photo img,.ny-photo canvas{position:absolute;inset:0;width:100%;height:100%;display:block;max-width:none}
+.ny-scrim{position:absolute;inset:0;background:linear-gradient(90deg,#faf8f4 0%,rgba(250,248,244,.96) 26%,rgba(250,248,244,.8) 38%,rgba(250,248,244,.3) 48%,rgba(250,248,244,0) 56%)}
+.ny-gl{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.ny.is-live .ny-gl{opacity:1}
+.ny-turn{position:absolute;z-index:4;border:0;background:none;cursor:pointer;padding:0;border-radius:8px;-webkit-tap-highlight-color:transparent;display:none}
+.ny.is-live .ny-turn{display:block}
+.ny .container{position:relative;z-index:3;width:100%;pointer-events:none}
+.ny-copy{max-width:560px;padding:64px 0;pointer-events:auto}
+.ny-kicker{font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-size:32px;line-height:1.2;color:#1a5494;margin:0 0 16px}
+.ny h1{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:clamp(44px,5vw,72px);line-height:1.04;letter-spacing:-.02em;color:#0c1f3f;margin:0 0 24px}
+.ny h1 em{font-style:italic;color:#1a5494;white-space:nowrap}
+.ny-sub{font-size:19px;line-height:1.6;color:#24344f;max-width:25em;margin:0 0 32px;text-wrap:balance}
+.ny-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
+.ny-add{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:#0c1f3f;color:#fff;font-weight:700;font-size:17px;padding:16px 28px;border-radius:8px;text-decoration:none;transition:background .2s}
+.ny-add:hover{background:#1a5494;color:#fff}
+.ny-read{display:inline-block;padding:12px 0;font-size:17px;font-weight:600;color:#0c1f3f;text-decoration:underline;text-underline-offset:4px}
+.ny-read:hover{color:#1a5494}
+.ny a:focus-visible,.ny button:focus-visible{outline:3px solid #1a5494;outline-offset:4px}
+.ny-in{animation:nyIn .9s cubic-bezier(.2,.8,.2,1) both}
+.ny-in:nth-child(2){animation-delay:.12s}.ny-in:nth-child(3){animation-delay:.24s}.ny-in:nth-child(4){animation-delay:.36s}
+@keyframes nyIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+/* browsers without WebGL get a still paper card */
+.ny-card{display:none;position:absolute;z-index:1;right:12%;top:50%;width:360px;margin-top:-210px;padding:40px 32px;background:#fffdf8;border-top:12px solid #0c1f3f;border-radius:4px;box-shadow:0 2px 4px rgba(12,31,63,.12),0 24px 48px rgba(12,31,63,.28);font:600 36px/1.25 'Caveat NY',cursive;color:#1e3a6e;transform:rotate(1.5deg)}
+.ny.no-gl .ny-card{display:block}
+@media(min-width:1100px) and (max-width:1279px){.ny{min-height:616px}.ny-copy{max-width:464px}}
+@media(max-width:1099px){
+  .ny{--iw:max(900px,160vw);--sh:clamp(336px,62vw,600px);display:block;min-height:0;padding:calc(var(--sh) + 40px) 0 48px}
+  .ny-scene{bottom:auto;height:var(--sh)}
+  .ny-photo{right:auto;left:calc(50% - .68*var(--iw));bottom:calc(-.0531*var(--iw))}
+  .ny-scrim{display:none}
+  .ny-copy{max-width:640px;padding:0}
+  .ny-kicker{font-size:24px;margin-bottom:8px}
+  .ny-sub{font-size:17px;max-width:36em}
+  .ny-card{right:auto;left:50%;top:32px;margin:0 0 0 -140px;width:280px;padding:24px;font-size:28px}
+}
+@media(max-width:560px){.ny{padding-top:calc(var(--sh) + 28px)}.ny h1{font-size:44px;margin-bottom:16px}.ny-sub{margin-bottom:24px}.ny-add{width:100%}.ny-actions{gap:8px}}
+@media(prefers-reduced-motion:reduce){.ny-in{animation:none}.ny-gl{transition:none}}
