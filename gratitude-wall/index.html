@@ -159,7 +159,7 @@ html,body{overflow-x:clip!important}
 .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 
 .feature{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:64px;background:var(--paper);border:1px solid var(--line-soft);border-left:4px solid var(--gold);border-radius:var(--r-paper);padding:56px;box-shadow:var(--shadow);margin-bottom:32px}
-.feature .body{font-family:"DM Serif Display",Georgia,serif;font-size:32px;line-height:1.38;color:var(--navy)}
+.feature .body{white-space:pre-line;overflow-wrap:anywhere;font-family:"DM Serif Display",Georgia,serif;font-size:32px;line-height:1.38;color:var(--navy)}
 .feature .side{display:flex;flex-direction:column;gap:24px;justify-content:flex-start;border-left:1px solid var(--line-soft);padding-left:40px}
 .notes{column-count:3;column-gap:32px}
 .notes[data-n="1"]{column-count:1;max-width:560px}
@@ -173,7 +173,7 @@ html,body{overflow-x:clip!important}
 .note .sampletag,.feature .sampletag{align-self:flex-start}
 .sampletag{font-size:13px;font-weight:600;color:var(--muted);border:1.5px dashed #8995A6;border-radius:var(--r-ui);padding:4px 10px;letter-spacing:.02em}
 .note .to,.feature .to{font-family:"DM Serif Display",Georgia,serif;font-style:italic;font-size:20px;color:var(--muted)}
-.note .body{font-family:"DM Serif Display",Georgia,serif;font-size:22px;line-height:1.5;color:var(--navy)}
+.note .body{white-space:pre-line;overflow-wrap:anywhere;font-family:"DM Serif Display",Georgia,serif;font-size:22px;line-height:1.5;color:var(--navy)}
 .note.short .body{font-size:28px;line-height:1.35}
 .who{font-size:17px;color:var(--muted);line-height:1.5;padding-top:16px;border-top:1px solid var(--line-soft)}
 .who b{display:block;color:var(--navy);font-weight:600;font-size:18px}
