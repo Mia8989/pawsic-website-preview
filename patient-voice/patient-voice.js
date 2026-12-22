@@ -2,6 +2,20 @@
    Uses the same Make webhook as the other pawsic.org forms (creates the free membership and sends the welcome email).
    Off pawsic.org (review copies) nothing is sent: the flow is only simulated. */
 (function () {
+  /* Guide video: nothing loads from Vimeo until the visitor presses play. */
+  document.querySelectorAll("button.pv-video").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var box = document.createElement("div"), f = document.createElement("iframe");
+      box.className = "pv-video";
+      f.src = b.dataset.src + "&autoplay=1&playsinline=1";
+      f.title = b.dataset.title;
+      f.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
+      f.allowFullscreen = true;
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      box.appendChild(f); b.replaceWith(box); f.focus();
+    });
+  });
+
   var HOOK = "https://hook.us2.make.com/5ltfh3hiv4o3r641md0gxkwc3i5do59i";
   var LIVE = /(^|\.)pawsic\.org$/.test(location.hostname);
   var join = document.getElementById("pv-join"), mem = document.getElementById("pv-member"), open = document.getElementById("pv-open");

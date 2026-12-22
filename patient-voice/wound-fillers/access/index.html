@@ -32,7 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css?v=20260713b">
   <link rel="stylesheet" href="/css/v2-overrides.css?v=20260929">
-  <link rel="stylesheet" href="/patient-voice/patient-voice.css?v=20261222">
+  <link rel="stylesheet" href="/patient-voice/patient-voice.css?v=20261222b">
 </head>
 <body>
 
@@ -151,11 +151,8 @@
       <div class="container">
         <div class="pv-player">
           <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15"/></svg> Watch</h2>
-          <video controls playsinline preload="metadata" poster="/patient-voice/wound-fillers/poster.jpg" width="1080" height="1350" aria-label="Wound Fillers, video with voiceover and subtitles">
-            <source src="/patient-voice/wound-fillers/PAWSIC-wound-fillers.mp4" type="video/mp4">
-            <track kind="captions" src="/patient-voice/wound-fillers/captions.vtt" srclang="en" label="English">
-          </video>
-          <a class="pv-dl" href="/patient-voice/wound-fillers/PAWSIC-wound-fillers.mp4" download>Download the video <span>MP4, 2.3 MB</span></a>
+          <button type="button" class="pv-video" data-src="https://player.vimeo.com/video/1257365827?h=0711138b73" data-title="Wound Fillers, video with voiceover and subtitles" aria-label="Play the video: Wound Fillers"><img src="/patient-voice/wound-fillers/poster.jpg" alt="" width="1080" height="1350"><span class="pv-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="8 5 19 12 8 19" fill="currentColor"/></svg></span></button>
+          <p class="pv-cap">1 min 11 sec, with voiceover and subtitles.</p>
         </div>
         <div class="pv-side">
           <div class="pv-box pv-pdf"><img src="/patient-voice/wound-fillers/cover.jpg" alt="First page of Wound Fillers" width="600" height="777">
@@ -251,7 +248,7 @@
     </div>
   </footer>
 
-  <script src="/patient-voice/patient-voice.js?v=20261222"></script>
+  <script src="/patient-voice/patient-voice.js?v=20261222b"></script>
   <script src="/js/main.js?v=20260929"></script>
 </body>
 </html>
