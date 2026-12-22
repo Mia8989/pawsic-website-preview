@@ -210,17 +210,52 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/images/pawsic-apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/images/pawsic-favicon-192.png">
   <!-- Schema: FAQPage -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      { "@type": "Question", "name": "What is PAWSIC's role for patients and families?", "acceptedAnswer": { "@type": "Answer", "text": "PAWSIC is a professional council that educates and supports the clinicians who provide wound care and skin health in post-acute settings. We do not provide patient care or medical advice directly. Our work helps the professionals who care for you stay current and connected." } },
-      { "@type": "Question", "name": "Does PAWSIC provide medical advice?", "acceptedAnswer": { "@type": "Answer", "text": "No. PAWSIC provides professional education and community for clinicians. For any wound care or skin health concern, please talk with your own clinician or care team, who can assess your individual situation." } },
-      { "@type": "Question", "name": "Where can patients learn more about wound care?", "acceptedAnswer": { "@type": "Answer", "text": "Start with your wound care nurse, physician, or care team. PAWSIC's public information is general and educational, and it does not replace guidance from your own clinicians." } }
-    ]
-  }
-  </script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is it really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Free membership costs nothing. No credit card and no hidden fees."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to be a nurse or doctor to join?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not at all. PAWSIC welcomes patients, family members, caregivers, and anyone who cares about wound care and skin health."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is PAWSIC’s role for patients and families?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We give patients and families free, plain-language resources, like the ones on this page. PAWSIC is a professional council that also educates the clinicians who provide wound care. We do not provide patient care or medical advice directly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does PAWSIC provide medical advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Our resources are for education only. For any wound care or skin health concern, please talk with your own clinician or care team, who can assess your individual situation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can patients learn more about wound care?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start with Patients’ Rights, Wound Basics 101, and The Frank & Lizzie Show on this page. Your own care team knows your situation best, so bring them your questions."
+      }
+    }
+  ]
+}</script>
 </head>
 <body>
 
@@ -329,31 +364,41 @@
 <!-- Patients & Caregivers page. Source: patients/topics/main.html. New topic: copy the .pf-topic section, newest first. -->
 <style>
 .pf{--n:#0c1f3f;--b:#1A5494;--g:#F0D48A;--t:#2d3748;background:#fff;color:var(--t);font-family:Inter,Arial,sans-serif;font-size:1.1875rem;line-height:1.6}
-.pf h1,.pf h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;color:var(--n);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.pf h1,.pf h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;color:var(--n);letter-spacing:-.01em;margin:0;text-wrap:balance}
+.pf h1 em,.pf h2 em{font-style:italic;color:#1B5E9E}
 .pf h2{font-size:clamp(2.1rem,4vw,3rem);line-height:1.12}
 .pf p{margin:0;color:inherit;font-size:inherit;line-height:inherit}
 .pf-in{max-width:1160px;margin:0 auto;padding:0 2rem}
 .pf-btn{display:inline-block;background:var(--b);color:#fff;font-weight:700;font-size:1.1875rem;line-height:1.3;padding:1.1rem 1.9rem;border-radius:10px;text-decoration:none}
 .pf-btn:hover{background:var(--n);color:#fff}
 .pf-gold{background:var(--g);color:var(--n)}.pf-gold:hover{background:#fff;color:var(--n)}
-.pf-a{color:var(--b);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.pf-a{color:var(--b);font-weight:700;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:48px}
 .pf a:focus-visible,.pf summary:focus-visible{outline:3px solid #C9A84C;outline-offset:4px;border-radius:4px}
 .pf-q{position:relative;display:table;font-family:'DM Serif Display',Georgia,serif;letter-spacing:-.01em;line-height:1.15;color:var(--n);background:#fff;border-radius:20px;padding:1.1rem 1.5rem 1.2rem;font-size:1.75rem}
 .pf-q:after{content:"";position:absolute;left:34px;top:calc(100% - 1px);border:13px solid transparent;border-top-color:#fff;border-bottom:0}
 .pf-q.g{background:var(--g)}.pf-q.g:after{border-top-color:var(--g)}
 .pf-q.s{background:#DCE9F2}.pf-q.s:after{border-top-color:#DCE9F2}
-.pf-hero{background:var(--n);color:#DCE6F2;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
-.pf-ht{padding:4rem 3.5rem 4.25rem max(2rem,calc((100vw - 1160px)/2 + 2rem))}
-.pf-ht .pf-q.g{margin:1.5rem 0 0 5.5rem}
-.pf h1{color:#fff;font-size:clamp(2.6rem,4.6vw,3.75rem);line-height:1.06;margin:3rem 0 1rem}
-.pf-ht p{max-width:31em}
+.pf-hero{position:relative;overflow:hidden;background:#1c1512;min-height:clamp(640px,calc(100vh - 170px),800px);display:flex;align-items:center}
+.pf-stage{position:absolute;top:0;bottom:0;right:min(0px,calc((100vw - 1800px)*.42));aspect-ratio:2180/854;background:url(/patients/topics/table.webp) 0 0/100% 100%}
+.pf-ink{position:absolute;left:49.45%;top:11.71%;width:23.853%;height:84.309%;mix-blend-mode:multiply}
+.pf-pen{--l:1;position:absolute;left:78%;top:105%;width:0;height:0;opacity:0;transition:opacity .5s}.is-live .pf-pen{opacity:1}
+.pf-pen img{position:absolute;display:block;max-width:none;width:var(--pw);height:auto;left:calc(var(--pw)*-1*.002);top:calc(var(--pw)*-1*.599);filter:drop-shadow(calc(6px + var(--l)*8px) calc(10px + var(--l)*10px) calc(5px + var(--l)*5px) rgba(20,10,0,.42));transform:translate(calc(var(--l)*4px),calc(var(--l)*-5px))}
+.pf-stage{--pw:clamp(130px,15vw,215px)}
+.pf-light{position:absolute;inset:-20%;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(38% 46% at 62% 34%,rgba(255,226,170,.85),transparent 70%),radial-gradient(26% 34% at 84% 74%,rgba(255,214,150,.5),transparent 70%);animation:pfl 11s ease-in-out infinite alternate}
+@keyframes pfl{to{transform:translate(3%,2.5%) scale(1.06)}}
+.pf-steam{position:absolute;left:82.5%;top:12%;width:10%;height:34%;pointer-events:none}.pf-steam i{position:absolute;left:30%;bottom:0;width:42%;height:62%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.34),transparent);filter:blur(9px);opacity:0;animation:pfs 6.5s ease-in-out infinite}.pf-steam i:nth-child(2){left:44%;animation-delay:-2.2s}.pf-steam i:nth-child(3){left:18%;animation-delay:-4.4s}
+@keyframes pfs{0%{opacity:0;transform:translate(0,30%) scale(.6)}35%{opacity:1}100%{opacity:0;transform:translate(26%,-75%) scale(1.5,1.35)}}
+.is-off *{animation-play-state:paused!important}
+.pf-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(9,22,46,.95) 0,rgba(9,22,46,.86) 26%,rgba(9,22,46,.42) 40%,rgba(9,22,46,0) 50%)}
+.pf-ht{position:relative;width:100%;box-sizing:border-box;pointer-events:none}.pf-ht a{pointer-events:auto}
+.pf-ht p{max-width:21em;color:#eef3fa}.pf .pf-k{font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-size:1.75rem;line-height:1.2;color:#f0d58c}
+.pf h1{font-size:clamp(3rem,5.4vw,4.75rem);line-height:1.04;margin:.9rem 0 1.25rem;max-width:7.5em;color:#fff}.pf h1 em{color:#6cc8ff}
+.pf-hero .pf-act{flex-direction:column;align-items:flex-start;gap:.5rem}.pf-hero .pf-act a:not(.pf-btn){color:#fff}
 .pf-act{display:flex;flex-wrap:wrap;align-items:center;gap:1.1rem 1.75rem;margin-top:2rem}
-.pf-act a:not(.pf-btn){color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px}
-.pf-hero img{width:100%;height:100%;object-fit:cover;object-position:46% 50%;display:block;min-height:0}
-.pf-ph{position:relative;overflow:hidden}.pf-ph img{position:absolute;inset:0}
+.pf-act a:not(.pf-btn){display:inline-flex;align-items:center;min-height:48px;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .pf-topic{background:#DCE9F2;scroll-margin-top:90px}
 .pf-topic .pf-in{display:grid;grid-template-columns:1.2fr 1fr;gap:3.5rem;align-items:end}
-.pf-topic img{display:block;width:100%;height:auto;padding-top:3.5rem;box-sizing:border-box}
+.pf-topic img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent);mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent);display:block;width:100%;height:auto;padding-top:3.5rem;box-sizing:border-box}
 .pf-topic div div{padding:4.5rem 0;align-self:center}
 .pf-topic p{margin:1rem 0 1.75rem}
 .pf-ask{padding:6rem 0;background:#fff}
@@ -362,13 +407,15 @@
 .pf-ask .pf-q{font-size:1.6rem}
 .pf-ask .pf-q+.pf-q{margin-top:1.6rem}.pf-ask .pf-q:nth-child(even){margin-left:auto}
 .pf-more{padding:0 0 6rem}
+.pf-more .ld{margin-top:1rem}
 .pf-more ul{list-style:none;margin:2.25rem 0 0;padding:0}
 .pf-more li{display:grid;grid-template-columns:1fr 1.15fr;gap:.5rem 4rem;padding:1.75rem 0;border-top:1px solid #C6D6E3;align-items:baseline}
 .pf-more li:last-child{border-bottom:1px solid #C6D6E3}
 .pf-more .w{font-family:'DM Serif Display',Georgia,serif;font-size:1.6rem;line-height:1.2;color:var(--n)}
+.pf-more .pf-m{display:inline-block;margin-left:.75rem;font-size:1.0625rem;color:#33404f}
 .pf-more .n{margin-top:1.75rem}
 .pf-faq{background:#FBF8F1;padding:5.5rem 0}
-.pf-faq .pf-in{max-width:880px}
+.pf-faq details{max-width:880px}
 .pf-faq details{border-bottom:1px solid #E1D8C2}
 .pf-faq details:first-of-type{margin-top:1.75rem}
 .pf-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1.5rem;padding:1.35rem 0;font-weight:700;color:var(--n);font-size:1.25rem;line-height:1.35}
@@ -380,33 +427,36 @@
 .pf-end p{margin:.9rem 0 1.75rem;max-width:34em}
 .pf-end .pf-s{font-size:1.0625rem;margin:2.25rem 0 0}
 .pf~.v2-footer-photo-strip{background:#1a2332}
-@media(max-width:1000px){.pf-q{font-size:1.5rem}.pf-ht{padding-right:2rem}}
 @media(max-width:820px){
 .pf{font-size:1.125rem}.pf-in{padding:0 1.5rem}
-.pf-hero{grid-template-columns:1fr}.pf-ht{padding:2.5rem 1.5rem 2.75rem}.pf-ht .pf-q.g{margin-left:2.5rem}.pf h1{margin-top:2.25rem}
-.pf-ph img{position:static;height:auto;aspect-ratio:3/2}
 .pf-topic .pf-in,.pf-ask .pf-in,.pf-more li{grid-template-columns:1fr;gap:0}
-.pf-topic img{padding-top:2rem}.pf-topic div div{padding:2.25rem 0 3rem}
-.pf-ask{padding:3.75rem 0 4rem}.pf-ask .pf-q{font-size:1.4rem}.pf-ask .qs{margin-top:1rem}
-.pf-more{padding-bottom:4rem}.pf-more li{gap:.5rem}
+.pf-topic img{padding-top:0;order:2}.pf-topic div div{padding:3rem 0 2rem}
+.pf-ask{padding:3.75rem 0 4rem}.pf-ask .pf-q{font-size:1.25rem;padding:1rem 1.125rem}.pf-ask .qs{margin-top:2rem}
+.pf-more{padding-bottom:4rem}.pf-more li{gap:.5rem}.pf-more .pf-m{display:block;margin-left:0}.pf-more .pf-m+br{display:none}
 .pf-faq,.pf-end{padding:3.75rem 0}.pf-faq details p{padding-right:0}}
+@media(min-width:1000px) and (max-width:1279px){.pf-ht p{max-width:17em}}
+@media(max-width:999px){.pf-steam{display:none}.pf-light{animation:none}.pf-hero{--sh:min(136vw,760px);display:block;min-height:0;padding:2.5rem 0 calc(var(--sh)*.86)}.pf-stage{top:auto;bottom:calc(var(--sh)*-.07);right:auto;height:var(--sh);left:calc(50% - var(--sh)*1.562);--pw:calc(var(--sh)*.3)}.pf-shade{background:linear-gradient(180deg,#09162e 0,#09162e calc(100% - var(--sh)*.95),rgba(9,22,46,.75) calc(100% - var(--sh)*.88),rgba(9,22,46,0) calc(100% - var(--sh)*.74))}.pf h1{font-size:clamp(2.7rem,11.5vw,4rem)}.pf .pf-k{font-size:1.4rem}}
+@media(max-width:520px){.pf-hero{padding-top:1.5rem}.pf .pf-k{display:none}.pf h1{margin:.25rem 0 .75rem}.pf-ht p{line-height:1.5}.pf-hero .pf-act{margin-top:1.25rem;gap:.25rem}}
+@media(prefers-reduced-motion:reduce){.pf-light,.pf-steam i{animation:none}}
 </style>
 
-<section class="pf-hero">
-<div class="pf-ht">
-<span class="pf-q">“Is my wound<br>getting better?”</span>
-<span class="pf-q g">“What can I<br>do to help?”</span>
-<h1>You are not alone in&nbsp;this.</h1>
+<section class="pf-hero" id="pfHero" aria-labelledby="pf-title">
+<div class="pf-stage" role="img" aria-label="A notebook on a kitchen table beside a latte. In one handwriting: Is my wound getting better? In another: What can I do to help? I’ll come with you."><div class="pf-light"></div><canvas class="pf-ink"></canvas><div class="pf-steam"><i></i><i></i><i></i></div><div class="pf-pen"><img src="/patients/topics/pen.webp" alt=""></div></div>
+<div class="pf-shade" aria-hidden="true"></div>
+
+<div class="pf-in pf-ht">
+<p class="pf-k">For patients and caregivers</p>
+<h1 id="pf-title">You are not <em>alone in&nbsp;this.</em></h1>
 <p>Free, plain-language help with wounds and skin health, for patients, families, and caregivers. No medical background needed.</p>
-<div class="pf-act"><a class="pf-btn pf-gold" href="https://memberships.pawsic.org/register/family-patient/">Join free</a><a href="https://memberships.pawsic.org/login/">Already a member? Sign in</a></div>
+<div class="pf-act"><a class="pf-btn pf-gold" href="https://memberships.pawsic.org/register/family-patient/">Join PAWSIC free <span aria-hidden="true">&rarr;</span></a><a href="https://memberships.pawsic.org/login/">Already a member? Sign in</a></div>
 </div>
-<div class="pf-ph"><img src="/patients/topics/hands.jpg" width="1500" height="957" alt="Two people holding hands on a couch"></div>
 </section>
+<script src="/patients/topics/notebook.js?v=2" defer></script>
 
 <section class="pf-topic" id="topics">
 <div class="pf-in">
 <img src="/patients/topics/patients-rights.jpg" width="1280" height="660" alt="Patients’ Rights video cover, picture guide, and a list of questions to bring to a visit">
-<div><h2>Start with your rights</h2>
+<div><h2>Start with <em>your rights</em></h2>
 <p>Know what you can ask for when someone is caring for your wound. Watch, listen, read, or print.</p>
 <a class="pf-btn" href="/patients/patients-rights/">Open Patients’ Rights</a></div>
 </div>
@@ -414,20 +464,21 @@
 
 <section class="pf-ask">
 <div class="pf-in">
-<div><h2>Not sure what to say at your visit?</h2>
+<div><h2>Not sure what to say <em>at your visit?</em></h2>
 <p>It is okay to ask. You can use these words, or show this page to your nurse.</p>
-<a class="pf-a" href="/patients/patients-rights/">Get the full list to print</a></div>
+<a class="pf-a" href="/patients/patients-rights/">Join free to print the full list</a></div>
 <div class="qs"><span class="pf-q s">“Why are we doing this?”</span><span class="pf-q g">“What are my other choices?”</span><span class="pf-q s">“What could go right or wrong?”</span><span class="pf-q g">“Wait. I need more time.”</span></div>
 </div>
 </section>
 
 <section class="pf-more">
 <div class="pf-in">
-<h2>More free help</h2>
+<h2>More <em>free help</em></h2>
+<p class="ld">Join free once to open the course and the library. The show is open to everyone.</p>
 <ul>
-<li><span class="w">I want to learn the basics.</span><p><a class="pf-a" href="https://memberships.pawsic.org/courses/wound-basics-101/">Wound Basics 101</a><br>A free video course on the basics of wound care.</p></li>
-<li><span class="w">I want something to read or print.</span><p><a class="pf-a" href="https://memberships.pawsic.org/project/pawsic_library/">PAWSIC Library</a><br>Checklists, handouts, and the <em>Chronic Wound Care</em> e-book. Some items are written for clinicians, so bring your questions to your care team.</p></li>
-<li><span class="w">I would rather watch a show.</span><p><a class="pf-a" href="https://frankandlizzieshow.com/">The Frank &amp; Lizzie Show</a><br>Real conversations about wound care, explained in plain language.</p></li>
+<li><span class="w">I want to learn the basics.</span><p><a class="pf-a" href="https://memberships.pawsic.org/courses/wound-basics-101/">Wound Basics 101</a> <span class="pf-m">Free with membership</span><br>A free video course on the basics of wound care.</p></li>
+<li><span class="w">I want something to read or print.</span><p><a class="pf-a" href="https://memberships.pawsic.org/project/pawsic_library/">PAWSIC Library</a> <span class="pf-m">Free with membership</span><br>Checklists, handouts, and the <em>Chronic Wound Care</em> e-book. Some items are written for clinicians, so bring your questions to your care team.</p></li>
+<li><span class="w">I would rather watch a show.</span><p><a class="pf-a" href="https://frankandlizzieshow.com/">The Frank &amp; Lizzie Show</a> <span class="pf-m">Open to everyone</span><br>Real conversations about wound care, explained in plain language.</p></li>
 </ul>
 <p class="n"><strong>More topics are on the way.</strong> Look for new ones on this page.</p>
 </div>
@@ -435,18 +486,18 @@
 
 <section class="pf-faq" id="faq">
 <div class="pf-in">
-<h2>Questions families ask us</h2>
+<h2>Questions <em>families ask us</em></h2>
 <details open><summary>Is it really free?</summary><p>Yes. Free membership costs nothing. No credit card and no hidden fees.</p></details>
 <details><summary>Do I need to be a nurse or doctor to join?</summary><p>Not at all. PAWSIC welcomes patients, family members, caregivers, and anyone who cares about wound care and skin health.</p></details>
-<details><summary>What is PAWSIC's role for patients and families?</summary><p>PAWSIC is a professional council that educates and supports the clinicians who provide wound care and skin health in post-acute settings. We do not provide patient care or medical advice directly. Our work helps the professionals who care for you stay current and connected.</p></details>
-<details><summary>Does PAWSIC provide medical advice?</summary><p>No. PAWSIC provides professional education and community for clinicians. For any wound care or skin health concern, please talk with your own clinician or care team, who can assess your individual situation.</p></details>
-<details><summary>Where can patients learn more about wound care?</summary><p>Start with your wound care nurse, physician, or care team. PAWSIC's public information is general and educational, and it does not replace guidance from your own clinicians.</p></details>
+<details><summary>What is PAWSIC’s role for patients and families?</summary><p>We give patients and families free, plain-language resources, like the ones on this page. PAWSIC is a professional council that also educates the clinicians who provide wound care. We do not provide patient care or medical advice directly.</p></details>
+<details><summary>Does PAWSIC provide medical advice?</summary><p>No. Our resources are for education only. For any wound care or skin health concern, please talk with your own clinician or care team, who can assess your individual situation.</p></details>
+<details><summary>Where can patients learn more about wound care?</summary><p>Start with Patients’ Rights, Wound Basics 101, and The Frank &amp; Lizzie Show on this page. Your own care team knows your situation best, so bring them your questions.</p></details>
 </div>
 </section>
 
 <section class="pf-end">
 <div class="pf-in">
-<h2>For you, and for the person you care for.</h2>
+<h2>For you, and for <em>the person you care for.</em></h2>
 <p>Join free and open everything on this page. You need your name, your email, and a password you choose.</p>
 <a class="pf-btn" href="https://memberships.pawsic.org/register/family-patient/">Join free</a>
 <p class="pf-s">PAWSIC resources are for education only. They do not replace advice from your healthcare provider. In an emergency, call 911.</p>
