@@ -186,6 +186,29 @@
 
     <!-- ===== UPCOMING WEBINARS ===== -->
     <section class="section section-white">
+      <style>
+        .uw-feature { grid-column: 1/-1; background: linear-gradient(135deg,#0C1F3F 0%,#1B3A6A 100%); color: #fff; border-radius: 18px; padding: clamp(1.4rem,3.5vw,2.75rem); border: 1px solid rgba(212,175,55,0.35); }
+        .uw-feature p { color: rgba(255,255,255,0.86); font-size: 1rem; line-height: 1.65; margin: 0 0 0.9rem; }
+        .uw-top { display: grid; grid-template-columns: 280px minmax(0,1fr); gap: 2.25rem; align-items: center; }
+        .uw-photo { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: 14px; display: block; }
+        .uw-badge { display: inline-block; background: #D4AF37; color: #0C1F3F; font-weight: 800; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.35rem 0.85rem; border-radius: 100px; margin-bottom: 1rem; }
+        .uw-feature h3 { font-family: 'DM Serif Display', serif; font-size: clamp(1.5rem,3vw,2.1rem); line-height: 1.2; font-weight: 400; margin: 0 0 0.9rem; color: #fff; }
+        .uw-feature h4 { font-size: 1.35rem; margin: 0 0 0.8rem; color: #fff; }
+        .uw-feature .uw-speaker { color: #38B6FF; font-weight: 600; }
+        .uw-speaker span { color: rgba(255,255,255,0.86); font-weight: 400; }
+        .uw-dates { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin: 2rem 0; }
+        .uw-dates > div { background: #fff; color: #33404f; border-radius: 14px; padding: 1.25rem 1.4rem; display: flex; flex-direction: column; gap: 0.3rem; line-height: 1.5; }
+        .uw-dates strong { font-size: 1.25rem; color: #0C1F3F; }
+        .uw-dates .uw-label { font-weight: 700; font-size: 0.9rem; color: #1A5494; }
+        .uw-bottom { display: grid; grid-template-columns: minmax(0,3fr) minmax(0,2fr); gap: 2.25rem; }
+        .uw-feature ul { margin: 0; padding-left: 1.2rem; list-style: disc; color: rgba(255,255,255,0.86); line-height: 1.6; }
+        .uw-feature li { margin-bottom: 0.5rem; }
+        .uw-btn { display: inline-block; background: #38B6FF; color: #0C1F3F; font-weight: 700; font-size: 0.98rem; padding: 0.85rem 1.6rem; border-radius: 100px; text-decoration: none; margin-bottom: 1rem; }
+        .uw-btn:hover { background: #fff; color: #0C1F3F; }
+        .uw-social a { color: #fff; text-decoration: underline; }
+        .uw-feature .uw-note { font-size: 0.85rem; margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.2); }
+        @media (max-width: 800px) { .uw-top, .uw-dates, .uw-bottom { grid-template-columns: minmax(0,1fr); } .uw-top, .uw-bottom { gap: 1.5rem; } .uw-photo { max-width: 260px; } }
+      </style>
       <div class="container">
         <div class="section-header reveal">
           <span class="section-tag">Upcoming</span>
@@ -205,12 +228,49 @@
 
           <!-- Wound Basics 101 card REMOVED 2026-06-30 per request (was the prior June 22 to 24 promo). Full markup preserved in git history. -->
 
-          <!-- Placeholder so the Upcoming Webinars section is not empty -->
-          <div class="reveal reveal-delay-1" style="background:#fff;border:1px solid rgba(12,31,63,0.1);border-radius:18px;padding:2rem;box-shadow:0 16px 36px rgba(12,31,63,0.06);grid-column:1/-1;text-align:center;">
-            <h3 style="font-family:'DM Serif Display',serif;font-size:1.4rem;line-height:1.2;margin:0 0 0.6rem;color:#0C1F3F;">More Webinars Coming Soon</h3>
-            <p style="color:#3a4a5c;font-size:0.95rem;line-height:1.6;margin:0 auto 1.2rem;max-width:560px;">We are finalizing our next live sessions. In the meantime, explore our full on-demand library below, available free to PAWSIC members.</p>
-            <a href="#webinars" style="display:inline-block;background:#0C1F3F;color:#fff;font-weight:700;font-size:0.92rem;padding:0.8rem 1.6rem;border-radius:100px;text-decoration:none;">Browse the On-Demand Library &rarr;</a>
-          </div>
+          <!-- Beyond the Measurements (Amy Bruggemann): added 2026-12-22. On-demand window Feb 4 to 7, 2027; LinkedIn Live Q&A Feb 10, 2027. Hide after Feb 10 and move the recording to the library below. -->
+          <article class="uw-feature reveal" id="beyond-the-measurements">
+            <div class="uw-top">
+              <img class="uw-photo" src="/images/webinars/amy-bruggemann.jpg" alt="Amy Bruggemann, MSN, FNP-BC, CWS" width="720" height="900">
+              <div>
+                <span class="uw-badge">On-Demand Webinar + Live Q&amp;A</span>
+                <h3>Beyond the Measurements: Wound Assessment and Documentation That Drive Clinical Decisions</h3>
+                <p class="uw-speaker">Presented by Amy Bruggemann, MSN, FNP-BC, CWS<br><span>Director of Clinical Operations, Specialized Wound Management</span></p>
+                <p>Effective wound care starts with an assessment that goes past measurements and tissue type. Using real-world clinical examples, Amy shows how to connect what you find at the bedside with documentation that supports individualized care, team communication and better decisions.</p>
+                <p>For nurses, therapists and providers in post-acute care, whether you are newer to wound care or brushing up on your skills.</p>
+              </div>
+            </div>
+            <div class="uw-dates">
+              <div>
+                <span class="uw-label">1. Watch on demand</span>
+                <strong>Thursday, February 4, 2027</strong>
+                <span>Available for 72 hours. Registration opens soon.</span>
+              </div>
+              <div>
+                <span class="uw-label">2. Join the live Q&amp;A on LinkedIn</span>
+                <strong>Wednesday, February 10, 2027</strong>
+                <span>11 AM Central / 12 PM Eastern. Amy answers your top questions live.</span>
+              </div>
+            </div>
+            <div class="uw-bottom">
+              <div>
+                <h4>What you will learn</h4>
+                <ul>
+                  <li>Identify the essential components of a comprehensive, patient-centered wound assessment</li>
+                  <li>Interpret findings to recognize healing progression, deterioration and signs that need further evaluation</li>
+                  <li>Differentiate clinically meaningful documentation from common deficiencies</li>
+                  <li>Apply practical strategies that support clinical decisions, collaboration and continuity of care</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Do not miss the live Q&amp;A</h4>
+                <p>Follow PAWSIC on LinkedIn for the event link, registration news and reminders.</p>
+                <a class="uw-btn" href="https://www.linkedin.com/company/pawsic" target="_blank" rel="noopener noreferrer">Follow PAWSIC on LinkedIn &rarr;</a>
+                <p class="uw-social">Also on <a href="https://www.facebook.com/pawsic.org" target="_blank" rel="noopener noreferrer">Facebook</a>, <a href="https://www.instagram.com/pawsic_org/" target="_blank" rel="noopener noreferrer">Instagram</a> and <a href="https://www.youtube.com/@PAWSIC-Team" target="_blank" rel="noopener noreferrer">YouTube</a></p>
+              </div>
+            </div>
+            <p class="uw-note">For educational purposes only. This webinar does not replace medical advice, diagnosis, or treatment from your healthcare provider.</p>
+          </article>
 
         </div>
       </div>
