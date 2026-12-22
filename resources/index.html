@@ -190,180 +190,133 @@
 
   <main id="main-content">
 
-    <!-- ===== PAGE HERO ===== -->
-    <section class="v2-page-hero">
-      <div class="v2-page-hero-bg"></div>
-      <div class="container">
-        <span class="section-tag reveal">Resource Library</span>
-        <h1 class="reveal reveal-delay-1">Evidence-Based Tools &amp;<br><em>Publications</em></h1>
-        <p class="v2-page-hero-sub reveal reveal-delay-2">Access clinical studies, assessment tools, and educational materials curated for wound care professionals in post-acute settings.</p>
-      </div>
-    </section>
-
-        <!-- ===== NEW RESOURCE: Mobile Wound Group Checklist (added 2026-10-07; used on the homepage and the Resources page).
-         Remove the INCLUDE line from those pages when it is no longer new. ===== -->
-    <style>
-      .mwgf{background:#eef5f8;padding:56px 0;border-bottom:1px solid #dbe6ee;}
-      .mwgf-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:56px;align-items:center;max-width:1040px;}
-      .mwgf-art{display:block;width:208px;transform:rotate(-3deg);border-radius:6px;box-shadow:0 1px 3px rgba(12,31,63,.18),0 16px 40px rgba(12,31,63,.22);transition:transform .25s ease;}
-      .mwgf-art:hover{transform:rotate(-3deg) translateY(-4px);}
-      .mwgf-art img{display:block;width:100%;height:auto;border-radius:6px;}
-      .mwgf-label{display:flex;align-items:center;gap:12px;font:700 13px/1.4 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#1a5494;margin:0 0 12px;}
-      .mwgf-label span{background:#c9a84c;color:#0c1f3f;border-radius:999px;padding:4px 12px;letter-spacing:.1em;}
-      .mwgf h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:clamp(30px,3.6vw,44px);line-height:1.1;letter-spacing:-.02em;color:#0c1f3f;margin:0 0 12px;}
-      .mwgf h2 em{color:#2b7cca;}
-      .mwgf p.mwgf-sum{font-size:18px;line-height:1.6;color:#2d3748;max-width:36em;margin:0 0 24px;}
-      .mwgf-cta{display:inline-flex;align-items:center;gap:12px;background:#0c1f3f;color:#fff;font-weight:700;font-size:16px;padding:14px 24px;border-radius:999px;text-decoration:none;}
-      .mwgf-cta:hover{background:#1e3a6e;}
-      .mwgf a:focus-visible{outline:3px solid #2b7cca;outline-offset:4px;}
-      .mwgf-note{display:inline-block;margin-left:16px;font-size:15px;color:#4a5568;}
-      @media(max-width:760px){.mwgf{padding:40px 0;}.mwgf-in{grid-template-columns:1fr;gap:28px;}.mwgf-art{width:150px;}.mwgf-note{display:block;margin:14px 0 0;}}
-    </style>
-    <section class="mwgf" aria-labelledby="mwgf-heading">
-      <div class="container mwgf-in">
-        <a class="mwgf-art" href="/mobile-wound-group-checklist/" aria-label="Open the Mobile Wound Group Checklist page">
-          <img src="/mobile-wound-group-checklist/cover-01.jpg" width="935" height="1210" alt="Cover of the PAWSIC Mobile Wound Group Checklist" loading="lazy">
-        </a>
-        <div>
-          <p class="mwgf-label"><span>New</span> Free resource</p>
-          <h2 id="mwgf-heading">Mobile Wound Group <em>Checklist</em></h2>
-          <p class="mwgf-sum">A fillable framework for evaluating, aligning, and optimizing mobile wound care practices. Core Standards for every setting, plus add-ons for skilled nursing, home health, and assisted living.</p>
-          <a class="mwgf-cta" href="/mobile-wound-group-checklist/">Get the checklist free <span aria-hidden="true">&rarr;</span></a>
-          <span class="mwgf-note">Four fillable PDFs. Free with PAWSIC membership.</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ces:start --><section id="ce-courses" class="ces ces-short" aria-labelledby="ces-h">
+    <!-- rb:start --><section class="rb" aria-label="Resource Library">
 <style>
-.ces{background:#fff;padding:104px 0;color:#3d4a5c;font:400 1.125rem/1.6 Inter,sans-serif;scroll-margin-top:80px}
-.ces *{box-sizing:border-box}.ces p,.ces ul,.ces h2,.ces h3,.ces h4{margin:0;padding:0}.ces ul{list-style:none}
-.ces h2{font:400 clamp(2.25rem,4.2vw,3.5rem)/1.08 'DM Serif Display',Georgia,serif;letter-spacing:-.02em;color:#0c1f3f;max-width:16em;text-wrap:balance}
-.ces h2 em{color:#2b7cca}
-.ces-lead{max-width:36em;margin-top:16px!important;font-size:1.25rem}
-.ces a{color:#1a5494;text-underline-offset:3px}
-.ces a:focus-visible{outline:3px solid #2b7cca;outline-offset:3px;border-radius:4px}
-.ces-paths{display:grid;grid-template-columns:3fr 2fr;margin-top:40px;border-radius:16px;overflow:hidden}
-.ces-path{padding:32px;background:#eef5f8}
-.ces-path.is-prem{background:#0c1f3f;color:#d5dee8}
-.ces-who{font-weight:600}
-.ces-get{font:400 1.75rem/1.2 'DM Serif Display',Georgia,serif;color:#0c1f3f;margin-top:4px!important}
-.is-prem .ces-get{color:#fff}
-.ces-path .ces-btn{margin-top:24px}
-.ces .ces-btn{display:inline-block;font-weight:700;line-height:1.3;padding:16px 28px;border-radius:100px;text-decoration:none;background:#0c1f3f;color:#fff;transition:background .2s}
-.ces .ces-btn:hover{background:#1a5494}
-.ces .is-prem .ces-btn{background:#c9a84c;color:#0c1f3f}.ces .is-prem .ces-btn:hover{background:#e8d07a}
-.ces h3{font:700 1.375rem/1.3 Inter,sans-serif;letter-spacing:-.01em;color:#0c1f3f}
-.ces-sub{margin-top:72px!important;padding-bottom:16px!important;border-bottom:2px solid #0c1f3f}
-.ces-row{display:grid;grid-template-columns:136px minmax(0,1fr) auto;gap:32px;padding:32px 0;border-bottom:1px solid #d5dee8;align-items:start}
-.ces-n{font:400 5rem/.85 'DM Serif Display',Georgia,serif;letter-spacing:-.03em;color:#2b7cca}
-.ces-u{font-weight:600;color:#0c1f3f;margin-top:12px!important;white-space:nowrap}
-.ces-row h4{font:700 1.25rem/1.35 Inter,sans-serif;color:#0c1f3f;text-wrap:balance;max-width:32em}
-.ces-row p.ces-d{margin-top:8px;max-width:40em}
-.ces-new{color:#8a6d1f;font-weight:700}
-.ces .ces-line{display:inline-block;font-weight:700;line-height:1.3;padding:14px 24px;border:2px solid #0c1f3f;border-radius:100px;color:#0c1f3f;text-decoration:none;white-space:nowrap}
-.ces .ces-line:hover{background:#eef5f8}
-.ces-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:32px}
-.ces-groups h4{font:400 1.5rem/1.2 'DM Serif Display',Georgia,serif;color:#2b7cca}
-.ces-groups li{border-top:1px solid #d5dee8}.ces-groups li:first-child{border-top:0}
-.ces-groups li a{display:block;text-wrap:pretty;padding:16px 0;font-weight:600;line-height:1.45;color:#0c1f3f;text-decoration:none}
-.ces-groups li a:hover{color:#1a5494;text-decoration:underline}
-.ces-team{margin-top:56px!important;padding-top:32px!important;border-top:1px solid #d5dee8;max-width:none}
-.ces-team strong{color:#0c1f3f}
-.ces-short{padding:88px 0}
-.ces-short .ces-two{display:grid;grid-template-columns:minmax(0,1fr) 416px;gap:72px;align-items:start}
-.ces-short h2{font-size:clamp(2.375rem,4.2vw,3.75rem)}
-.ces-list{margin-top:40px;border-top:2px solid #0c1f3f}
-.ces-fine{margin-top:12px!important}
-.ces-offer{background:#0c1f3f;color:#d5dee8;border-radius:16px;padding:40px}
-.ces-price{font:400 4.5rem/1 'DM Serif Display',Georgia,serif;letter-spacing:-.02em;color:#fff;margin-top:8px!important}
-.ces-price span{font:400 1.125rem/1 Inter,sans-serif;letter-spacing:0;color:#d5dee8}
-.ces-month{font-weight:700;color:#e8d07a;font-size:1.25rem;margin-top:12px!important}
-.ces-offer ul{margin-top:24px}
-.ces-offer li{position:relative;padding-left:28px;margin-top:12px;color:#fff}
-.ces-offer li:before{content:"";position:absolute;left:4px;top:.4em;width:6px;height:12px;border:solid #38b6ff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-.ces-cmp{margin-top:24px!important}
-.ces .ces-offer .ces-btn{display:block;text-align:center;margin-top:24px;background:#c9a84c;color:#0c1f3f}.ces .ces-offer .ces-btn:hover{background:#e8d07a}
-.ces-short .ces-row{grid-template-columns:128px minmax(0,1fr)}
-.ces-short .ces-row:last-child{border-bottom:0;padding-bottom:0}
-.ces-short .ces-row h4 a{color:inherit;text-decoration:none}.ces-short .ces-row h4 a:hover{text-decoration:underline}
-.ces-short .ces-n{font-size:3.5rem;color:#0c1f3f}
-.ces .ces-due{font-weight:700;color:#0c1f3f}
-.ces .ces-row h4 a,.ces-team a,.ces-jump a{text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:4px}
-.ces-jump{display:none;margin-top:16px!important;font-weight:700}.ces-jump a{display:inline-block;padding:4px 0}.ces-team a{padding:12px 0}
-@media(max-width:960px){.ces-jump{display:block}.ces-jump a{padding:12px 0}.ces-groups{grid-template-columns:1fr;gap:40px}.ces-short .ces-two{grid-template-columns:1fr;gap:48px}.ces-row{grid-template-columns:120px minmax(0,1fr)}.ces-row>.ces-line{grid-column:2;justify-self:start}}
-@media(max-width:640px){.ces-offer{padding:32px 24px}.ces,.ces-short{padding:64px 0}.ces-paths{grid-template-columns:1fr}.ces-path{padding:24px}.ces-row,.ces-short .ces-row{grid-template-columns:1fr;gap:16px}.ces-num{display:flex;align-items:flex-end;gap:12px}.ces-n{font-size:4rem}.ces-u{margin:0 0 2px!important}.ces-row>.ces-line{grid-column:1;justify-self:stretch}.ces .ces-btn,.ces .ces-line{display:block;text-align:center}.ces-sub{margin-top:56px!important}}
+.rb{font:400 1.125rem/1.6 Inter,sans-serif;color:#3d4a5c}
+.rb *{box-sizing:border-box}.rb p,.rb h1,.rb h2,.rb ul{margin:0;padding:0}
+.rb-top{background:linear-gradient(135deg,#0c1f3f 0%,#122b52 60%,#1a3660 100%);padding:48px 0 0;color:#d5dee8}
+.rb h1{font:400 clamp(2.25rem,4vw,3.25rem)/1.1 'DM Serif Display',Georgia,serif;letter-spacing:-.02em;color:#fff;text-wrap:balance}
+.rb h1 em{color:#38b6ff}
+.rb-sub{max-width:42em;margin-top:12px!important}
+.rb-all{display:inline-block;color:#fff!important;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;padding:8px 0;margin-top:8px}.rb a.rb-all:focus-visible{outline-color:#e8d07a}
+.rb-bar{display:flex;align-items:stretch;gap:16px;margin-top:24px}
+.rb-tabs{display:grid;grid-template-columns:repeat(3,auto);gap:8px;margin-left:-16px}
+.rb-tab{position:relative;appearance:none;border:0;background:none;color:#d5dee8;font:600 1.0625rem/1.3 Inter,sans-serif;text-align:left;padding:16px 16px 20px;border-radius:6px 6px 0 0;cursor:pointer}
+.rb-tab[aria-selected=true]:before,.rb-tab i{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:rgba(255,255,255,.22)}
+.rb-tab i{background:#e8d07a;transform:scaleX(0);transform-origin:left}
+.rb-tab[aria-selected=true]{color:#fff;background:rgba(255,255,255,.14)}.rb-tab[aria-selected=true] i{transform:none}
+.rb.is-playing .rb-tab[aria-selected=true] i{animation:rbbar var(--rb-time,10s) linear both}
+.rb.is-held .rb-tab i{animation-play-state:paused!important}
+@keyframes rbbar{from{transform:scaleX(0)}to{transform:none}}
+.rb-tab:hover{color:#fff}
+.rb-pause{appearance:none;border:0;background:none;color:#fff;font:600 1.0625rem/1 Inter,sans-serif;display:flex;align-items:center;gap:8px;margin-left:auto;padding:8px 0 12px;min-height:48px;cursor:pointer}
+.rb-pause svg{width:20px;height:20px;fill:currentColor}.rb-pause .rb-i-play{display:none}
+.rb.is-still .rb-i-play{display:block}.rb.is-still .rb-i-pause{display:none}
+.rb button:focus-visible{outline:3px solid #e8d07a;outline-offset:3px;border-radius:4px}.rb a:focus-visible{outline:3px solid #2b7cca;outline-offset:4px;border-radius:4px}
+.rb-stage{display:grid;overflow:hidden;background:#eef5f8}
+.rb-slide{grid-area:1/1;padding:48px 0;display:flex;align-items:center;transition:opacity .7s ease,visibility 0s linear .7s;opacity:0;visibility:hidden}
+.rb-slide.is-on{opacity:1;visibility:visible;transition:opacity .7s ease}
+.rb-slide:nth-child(2){background:#faf8f4}
+.rb-in{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:72px;align-items:center;width:100%}
+.rb-copy,.rb-art{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.rb-slide:not(.is-on) .rb-copy{transform:translateX(24px)}.rb-slide:not(.is-on) .rb-art{transform:translateX(56px)}
+.rb-label{font-weight:700;color:#1a5494}
+.rb h2{font:400 clamp(2.25rem,4.2vw,3.5rem)/1.08 'DM Serif Display',Georgia,serif;letter-spacing:-.02em;color:#0c1f3f;margin-top:8px;text-wrap:balance}
+.rb h2 em{color:#1a5494}
+.rb-text{margin-top:16px!important;max-width:34em}
+.rb-text strong{color:#0c1f3f}
+.rb-act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:24px}
+.rb-btn{background:#0c1f3f;color:#fff;font-weight:700;line-height:1.3;padding:16px 32px;border-radius:100px;text-decoration:none;transition:background .2s}.rb-btn:hover{background:#1a5494;color:#fff}
+.rb-fine,.rb-cap{font-size:1rem;line-height:1.5}.rb-fine{margin-top:24px!important;max-width:36em}.rb-cap{text-align:center;margin-top:32px!important}
+.rb-link{font-weight:700;color:#1a5494;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;padding:8px 0}
+.rb-art img{display:block}
+.rb-paper{border-radius:6px;box-shadow:0 1px 3px rgba(12,31,63,.18),0 20px 48px rgba(12,31,63,.22);height:auto;animation:rbfloat 9s ease-in-out infinite alternate}
+.rb-cert{width:100%;--r:-3deg}.rb-cover{width:270px;margin:0 auto;--r:3deg}
+@keyframes rbfloat{from{transform:rotate(var(--r)) translateY(5px)}to{transform:rotate(calc(var(--r) + 1deg)) translateY(-7px)}}
+.rb-by{font-weight:700;color:#1a5494;max-width:368px;margin:0 auto 12px!important}
+.rb-people{display:grid;grid-template-columns:1fr 1fr;gap:16px;list-style:none;max-width:368px;margin:0 auto!important}
+.rb-people img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;height:auto}
+.rb-people li:nth-child(even){transform:translateY(24px)}
+.rb-people span{display:block;font-weight:600;font-size:1.0625rem;line-height:1.3;color:#0c1f3f;margin-top:8px}
+.rb.is-still .rb-paper{animation-play-state:paused}
+@media(max-width:960px){.rb-in{grid-template-columns:minmax(0,1fr) 320px;gap:40px}}
+@media(max-width:760px){.rb-top{position:relative;padding-top:32px}.rb h1{font-size:2rem;padding-right:56px}.rb-sub{display:none}.rb-bar{margin-top:8px}.rb-pause{position:absolute;top:28px;right:20px;width:48px;height:48px;padding:0;justify-content:center;border-radius:50%;background:rgba(255,255,255,.14)}.rb-pause span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.rb-tabs{gap:4px;margin:0 -8px;grid-template-columns:.8fr 1fr 1.35fr;flex:1}.rb-tab{font-size:1rem;padding:8px 8px 16px;display:flex;align-items:flex-end}.rb-slide{padding:32px 0 40px;align-items:flex-start}.rb-in{grid-template-columns:1fr;gap:24px}.rb-art{padding-top:8px}.rb-cert{width:280px;margin:0 auto}.rb-cover{width:200px}.rb-people{max-width:none}.rb-by{max-width:none}.rb-people li:nth-child(even){transform:none}.rb-act{gap:8px 24px}.rb-text{margin-top:12px!important}.rb-act{margin-top:20px}.rb-btn{width:100%;text-align:center}}
+@media(prefers-reduced-motion:reduce){.rb *{animation:none!important;transition:none!important}}
 </style>
-<div class="container"><div class="ces-two">
-<div><h2 id="ces-h">Earn 7 CE contact hours <em>with Premium</em></h2>
-<p class="ces-lead">Both CE courses are included in your membership. Learn at your own pace and finish with a CE certificate.</p>
-<p class="ces-jump"><a href="https://memberships.pawsic.org/register/premium/">Start my free month</a></p>
-<div class="ces-list"><div class="ces-row"><div class="ces-num"><p class="ces-n">1</p><p class="ces-u">contact hour</p></div><div><h4><a href="https://memberships.pawsic.org/10-step-framework-premium/">The PAWSIC 10 Step Framework to Optimize Skin Health and Pressure Prevention in PAC</a></h4><p class="ces-d"><span class="ces-new">New.</span> About 1 hour. Watch, listen, or read the slides.</p><p class="ces-d">Nurses: 1 contact hour. Provider approved by the California Board of Registered Nursing, Provider Number CEP 18282.</p></div></div><div class="ces-row"><div class="ces-num"><p class="ces-n">6</p><p class="ces-u">contact hours</p></div><div><h4><a href="https://memberships.pawsic.org/courses/person-centered-wound-care-post-acute/">Person-Centered Wound Care in the Post-Acute Environment</a></h4><p class="ces-d">Six parts, on demand.</p><p class="ces-d ces-due">Earn credit by February 20, 2027.</p><p class="ces-d">Nurses: 6 contact hours. Physicians: up to 6 <em>AMA PRA Category 1 Credits</em>&trade;. Accredited through CineMed.</p></div></div></div></div>
-<div class="ces-offer"><p class="ces-who">PAWSIC Premium</p><p class="ces-price">$150 <span>a year</span></p><p class="ces-month">Your first month is free.</p>
-<ul><li>Both CE courses included</li><li>Every new CE course we add</li><li>QAPI Workshop for $199, not $349</li><li>The full QAPI Toolkit</li></ul>
-<p class="ces-cmp">The Person-Centered course costs $250 on its own.</p>
-<a class="ces-btn" href="https://memberships.pawsic.org/register/premium/">Start my free month</a><p class="ces-fine">After your free month, it is $150 a year.</p></div>
+<div class="rb-top"><div class="container">
+<h1>Evidence-Based Tools &amp; <em>Publications</em></h1>
+<p class="rb-sub">Clinical studies, assessment tools, courses, and educational materials for wound care professionals in post-acute settings.</p>
+<a class="rb-all" href="#library" data-show="all">Browse all resources</a>
+<div class="rb-bar">
+<div class="rb-tabs" role="tablist" aria-label="Featured resources">
+<button class="rb-tab" role="tab" id="rb-t1" aria-controls="rb-s1" aria-selected="true">CE courses<i></i></button>
+<button class="rb-tab" role="tab" id="rb-t2" aria-controls="rb-s2" aria-selected="false" tabindex="-1">Wound Basics 101<i></i></button>
+<button class="rb-tab" role="tab" id="rb-t3" aria-controls="rb-s3" aria-selected="false" tabindex="-1">Mobile Wound Group Checklist<i></i></button>
 </div>
-<p class="ces-team"><strong>Not ready for Premium?</strong> <a href="https://memberships.pawsic.org/register/free/">Join free</a> to take 14 more courses. They come with a Certificate of Completion, not CE credit. <a href="/programs/#course-library">See all courses</a></p>
+<button class="rb-pause" aria-label="Pause rotation"><svg class="rb-i-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg><svg class="rb-i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z"/></svg><span>Pause</span></button>
+</div></div></div>
+<div class="rb-stage">
+<div class="rb-slide is-on" role="tabpanel" id="rb-s1" aria-labelledby="rb-t1"><div class="container rb-in">
+<div class="rb-copy"><p class="rb-label">For nurses and physicians</p><h2>CE credit, <em>included with Premium</em></h2>
+<p class="rb-text"><strong>Nurses:</strong> 7 contact hours with our two CE courses.<br><strong>Physicians:</strong> up to 6 <em>AMA PRA Category 1 Credits</em>™ with Person-Centered Wound Care, until February 20, 2027.</p>
+<p class="rb-text"><strong>Your first month is free,</strong> then $150 a year. New CE courses are included as we add them.</p>
+<div class="rb-act"><a class="rb-btn" href="https://memberships.pawsic.org/register/premium/">Start my free month</a><a class="rb-link" href="#library" data-show="ce-courses">See the CE courses</a></div>
+<p class="rb-fine">10 Step Framework: provider approved by the California Board of Registered Nursing, Provider Number CEP 18282. Person-Centered Wound Care: accredited through CineMed.</p></div>
+<div class="rb-art"><img class="rb-paper rb-cert" src="/resources/banner/ce-certificate.webp" width="1056" height="816" alt="Sample PAWSIC continuing education certificate for 1.0 contact hour"><p class="rb-cap">Sample certificate: 10 Step Framework, 1 contact hour</p></div>
+</div></div>
+<div class="rb-slide" role="tabpanel" id="rb-s2" aria-labelledby="rb-t2"><div class="container rb-in">
+<div class="rb-copy"><p class="rb-label">Free course for your whole team</p><h2>Wound Basics <em>101</em></h2>
+<p class="rb-text">Foundational wound care training for CNAs, LPNs, RNs, therapists, and all post-acute care professionals. Four self-paced modules, with a Certificate of Completion.</p>
+<div class="rb-act"><a class="rb-btn" href="/wound-basics-101/#register">Register free</a><a class="rb-link" href="/wound-basics-101/">See course details</a></div></div>
+<div class="rb-art"><p class="rb-by">Taught by</p><ul class="rb-people"><li><img src="/resources/banner/jennifer-bierhup.webp" width="400" height="400" alt="Jennifer Bierhup" loading="lazy"><span aria-hidden="true">Jennifer Bierhup</span></li><li><img src="/resources/banner/donna-boyer.webp" width="400" height="400" alt="Donna Boyer" loading="lazy"><span aria-hidden="true">Donna Boyer</span></li><li><img src="/resources/banner/mary-martin.webp" width="400" height="400" alt="Mary Martin" loading="lazy"><span aria-hidden="true">Mary Martin</span></li><li><img src="/resources/banner/jeanine-maguire.webp" width="400" height="400" alt="Jeanine Maguire" loading="lazy"><span aria-hidden="true">Jeanine Maguire</span></li></ul></div>
+</div></div>
+<div class="rb-slide" role="tabpanel" id="rb-s3" aria-labelledby="rb-t3"><div class="container rb-in">
+<div class="rb-copy"><p class="rb-label">New free resource</p><h2>Mobile Wound Group <em>Checklist</em></h2>
+<p class="rb-text">A fillable framework for evaluating, aligning, and optimizing mobile wound care practices. Core Standards for every setting, plus add-ons for skilled nursing, home health, and assisted living.</p>
+<p class="rb-text">Four fillable PDFs, included with a free PAWSIC membership.</p>
+<div class="rb-act"><a class="rb-btn" href="/mobile-wound-group-checklist/">Get the checklist free</a><a class="rb-link" href="#library" data-show="mwg-checklist">See all four parts</a></div></div>
+<div class="rb-art"><img class="rb-paper rb-cover" src="/mobile-wound-group-checklist/cover-01.jpg" width="935" height="1210" alt="Cover of the PAWSIC Mobile Wound Group Checklist" loading="lazy"></div>
+</div></div>
 </div>
-</section><!-- ces:end -->
-<!-- Wound Basics 101 feature (shared by programs.html + resources.html) -->
-<section class="wbf" aria-labelledby="wbf-title">
-  <style>
-    .wbf { background: #FAF8F4; padding: 88px 0; }
-    .wbf-wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
-    .wbf-tag { display: inline-block; font: 700 12px/1 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #2B7CCA; margin-bottom: 16px; }
-    .wbf h2 { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1.1; letter-spacing: -.01em; color: #0C1F3F; margin: 0 0 16px; }
-    .wbf h2 em { color: #2B7CCA; }
-    .wbf-desc { font: 400 1.05rem/1.7 Inter, sans-serif; color: #2D3748; max-width: 34em; margin: 0 0 24px; }
-    .wbf-meta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0 0 32px; padding: 0; list-style: none; font: 600 .95rem/1.4 Inter, sans-serif; color: #0C1F3F; }
-    .wbf-meta li::before { content: "\2713"; color: #2B7CCA; font-weight: 800; margin-right: 8px; }
-    .wbf-ctas { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-    .wbf-btn { display: inline-flex; align-items: center; gap: 8px; background: #0C1F3F; color: #fff; font: 700 1rem/1 Inter, sans-serif; padding: 16px 28px; border-radius: 8px; text-decoration: none; transition: background .2s; }
-    .wbf-btn:hover { background: #1A5494; color: #fff; }
-    .wbf-link { font: 700 1rem/1 Inter, sans-serif; color: #2B7CCA; text-decoration: none; }
-    .wbf-link:hover { text-decoration: underline; }
-    .wbf-card { background: #fff; border: 1px solid #E8ECF1; border-radius: 16px; padding: 32px; box-shadow: 0 1px 2px rgba(12,31,63,.06), 0 8px 24px rgba(12,31,63,.08); }
-    .wbf-card-label { font: 700 12px/1 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #8a6d1f; margin: 0 0 16px; }
-    .wbf-mods { list-style: none; margin: 0; padding: 0; }
-    .wbf-mods li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 16px 0; border-top: 1px solid #E8ECF1; }
-    .wbf-mods li:first-child { border-top: 0; padding-top: 0; }
-    .wbf-mods .wbf-num { font-family: 'DM Serif Display', Georgia, serif; font-size: 1.5rem; line-height: 1; color: #2B7CCA; }
-    .wbf-mods strong { display: block; font: 700 1rem/1.35 Inter, sans-serif; color: #0C1F3F; }
-    .wbf-mods span { font: 400 .9rem/1.5 Inter, sans-serif; color: #4A5568; }
-    @media (max-width: 860px) { .wbf { padding: 56px 0; } .wbf-wrap { grid-template-columns: 1fr; gap: 32px; } .wbf-card { padding: 24px; } }
-  </style>
-  <div class="container">
-    <div class="wbf-wrap">
-      <div>
-        <span class="wbf-tag">Free Course · For Your Whole Team</span>
-        <h2 id="wbf-title">Wound Basics <em>101</em></h2>
-        <p class="wbf-desc">Foundational wound care training for every member of your clinical team, from basic observation to patient-centered management. Built for CNAs, LPNs, RNs, therapists, and all post-acute care professionals.</p>
-        <ul class="wbf-meta">
-          <li>4 modules, self-paced</li>
-          <li>Certificate of Completion</li>
-          <li>Free PAWSIC membership</li>
-        </ul>
-        <div class="wbf-ctas">
-          <a class="wbf-btn" href="/wound-basics-101/#register">Register Free <span aria-hidden="true">&rarr;</span></a>
-          <a class="wbf-link" href="/wound-basics-101/">See course details</a>
-        </div>
-      </div>
-      <div class="wbf-card">
-        <p class="wbf-card-label">What you'll learn</p>
-        <ol class="wbf-mods">
-          <li><span class="wbf-num">01</span><div><strong>Evaluating a Wound: Key Observations</strong><span>Jennifer Bierhup, RN, WCC, CCM, IRNPA, FACCWS</span></div></li>
-          <li><span class="wbf-num">02</span><div><strong>Pressure Injuries vs. Non-PIs</strong><span>Donna Boyer, RN, CWS, QCP-CT</span></div></li>
-          <li><span class="wbf-num">03</span><div><strong>Treatments 101: Foundational Approaches</strong><span>Mary Martin, BSN, RN, CWS</span></div></li>
-          <li><span class="wbf-num">04</span><div><strong>Patient-Centered Care &amp; the 4M Framework</strong><span>Jeanine Maguire, PhD, MPT, CWS, FCPP</span></div></li>
-        </ol>
-      </div>
-    </div>
-  </div>
-</section>
+<script>
+(function () {
+  var TIME = 10000, rb = document.querySelector('.rb'), tabs = [].slice.call(rb.querySelectorAll('.rb-tab')), slides = [].slice.call(rb.querySelectorAll('.rb-slide')),
+      btn = rb.querySelector('.rb-pause'), stage = rb.querySelector('.rb-stage'), now = 0, playing = !matchMedia('(prefers-reduced-motion:reduce)').matches, held = {}, left = TIME, last = Date.now();
+  rb.style.setProperty('--rb-time', TIME + 'ms');
+  function paint() {
+    rb.classList.toggle('is-playing', playing); rb.classList.toggle('is-still', !playing);
+    btn.setAttribute('aria-label', playing ? 'Pause rotation' : 'Play rotation'); btn.lastElementChild.textContent = playing ? 'Pause' : 'Play';
+    stage.setAttribute('aria-live', playing ? 'off' : 'polite');
+  }
+  function go(n) {
+    now = (n + slides.length) % slides.length; left = TIME;
+    slides.forEach(function (s, i) { s.classList.toggle('is-on', i === now); s.inert = i !== now; });
+    tabs.forEach(function (t, i) { t.setAttribute('aria-selected', String(i === now)); t.tabIndex = i === now ? 0 : -1; });
+  }
+  function stop() { playing = false; paint(); }
+  function hold(k, v) { held[k] = v; rb.classList.toggle('is-held', isHeld()); }
+  function isHeld() { return held.mouse || held.focus || held.away || document.hidden; }
+  setInterval(function () { var t = Date.now(), d = t - last; last = t; if (!playing || isHeld()) return; left -= Math.min(d, 400); if (left <= 0) go(now + 1); }, 200);
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { stop(); go(i); });
+    t.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); stop(); go(now + d); tabs[now].focus(); } });
+  });
+  btn.addEventListener('click', function () { playing = !playing; left = TIME; paint(); if (playing) hold('focus', false); });
+  // The banner fills most of the screen, so only links and buttons hold it, not the whole area.
+  rb.querySelectorAll('.rb-stage a,.rb-tab').forEach(function (a) { a.addEventListener('mouseenter', function () { hold('mouse', true); }); a.addEventListener('mouseleave', function () { hold('mouse', false); }); });
+  rb.addEventListener('focusin', function (e) { hold('focus', e.target !== btn && e.target.matches(':focus-visible')); }); rb.addEventListener('focusout', function () { hold('focus', false); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { hold('away', !e[0].isIntersecting); }, { threshold: .15 }).observe(stage);
+  var x = null, y = 0;
+  stage.addEventListener('touchstart', function (e) { x = e.touches[0].clientX; y = e.touches[0].clientY; left = TIME; }, { passive: true });
+  stage.addEventListener('touchend', function (e) { if (x === null) return; var dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y; x = null; if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) { stop(); go(now + (dx < 0 ? 1 : -1)); } });
+  rb.querySelectorAll('[data-show]').forEach(function (a) { a.addEventListener('click', function () { var f = document.querySelector('.v2-sidebar-nav a[data-filter="' + a.dataset.show + '"]'); if (f) f.click(); }); });
+  go(0); paint();
+})();
+</script>
+</section><!-- rb:end -->
 
     <!-- ===== RESOURCE LIBRARY ===== -->
-    <section class="section section-white">
+    <section id="library" style="scroll-margin-top:80px" class="section section-white">
       <div class="container">
         <div class="v2-resources-layout">
 
@@ -379,8 +332,12 @@
                 <li><a href="#" class="active" data-filter="all">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
                   All Resources
-                  <span class="sidebar-count">39</span>
+                  <span class="sidebar-count">55</span>
                 </a></li>
+<!-- ces-lib:start -->
+<li><a href="#" data-filter="ce-courses"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M8.5 13 7 22l5-3 5 3-1.5-9"/></svg> CE Courses <span class="sidebar-count">2</span></a></li>
+<li><a href="#" data-filter="free-courses"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg> Free Courses <span class="sidebar-count">14</span></a></li>
+<!-- ces-lib:end -->
                 <li><a href="#" data-filter="mwg-checklist">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
                   Mobile Wound Group Checklist
@@ -409,7 +366,7 @@
                 <li><a href="#" data-filter="book">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
                   Book Chapters
-                  <span class="sidebar-count">25</span>
+                  <span class="sidebar-count">26</span>
                 </a></li>
                 <li><a href="#" data-filter="recommendations">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
@@ -422,6 +379,10 @@
 
           <!-- Resource Cards -->
           <div class="v2-resources-grid">
+<!-- ces-lib:start -->
+<div class="v2-resource-card" data-category="ce-courses"><span class="v2-resource-tag tag-tool">CE Course</span><h3>The PAWSIC 10 Step Framework to Optimize Skin Health and Pressure Prevention in PAC</h3><p>Nurses: 1 contact hour. Provider approved by the California Board of Registered Nursing, Provider Number CEP 18282. Included with Premium.</p><div class="v2-resource-links"><a href="https://memberships.pawsic.org/10-step-framework-premium/" class="v2-resource-access">Open course</a><a href="https://memberships.pawsic.org/register/premium/" class="v2-resource-access">Start my free month</a></div></div>
+<div class="v2-resource-card" data-category="ce-courses"><span class="v2-resource-tag tag-tool">CE Course</span><h3>Person-Centered Wound Care in the Post-Acute Environment</h3><p>Nurses: 6 contact hours. Physicians: up to 6 <em>AMA PRA Category 1 Credits</em>&trade;. Accredited through CineMed. Earn credit by February 20, 2027. Included with Premium.</p><div class="v2-resource-links"><a href="https://memberships.pawsic.org/courses/person-centered-wound-care-post-acute/" class="v2-resource-access">Open course</a><a href="https://memberships.pawsic.org/register/premium/" class="v2-resource-access">Start my free month</a></div></div>
+<!-- ces-lib:end -->
             <!-- ===== MOBILE WOUND GROUP CHECKLIST ===== -->
 
             <div class="v2-resource-card" data-category="mwg-checklist" id="mwg-core">
@@ -587,6 +548,22 @@
 
             <!-- ===== BOOK CHAPTERS ===== -->
 
+<!-- ces-lib:start -->
+<div class="v2-resource-card" data-category="free-courses"><span class="v2-resource-tag tag-study">Free Course</span><h3>Leading the Conversation on Skin Failure: Overview of Best Practices</h3><p>Certificate of Completion. Free with PAWSIC membership.</p><div class="v2-resource-links"><a href="https://memberships.pawsic.org/courses/leading-the-conversation-on-skin-failure-overview-of-best-practices/" class="v2-resource-access">Open course</a></div></div>
+<div class="v2-resource-card" data-category="free-courses"><span class="v2-resource-tag tag-study">Free Course</span><h3>Leading the Conversation on Skin Failure: The Skin Failure SIG Inaugural Call to Action</h3><p>Certificate of Completion. Free with PAWSIC membership.</p><div class="v2-resource-links"><a href="https://memberships.pawsic.org/courses/leading-the-conversation-on-skin-failure-the-skin-failure-shared-interest-group-of-pawsic-inaugural-call-to-action/" class="v2-resource-access">Open course</a></div></div>
+<div class="v2-resource-card" data-category="free-courses"><span class="v2-resource-tag tag-study">Free Course</span><h3>Virtual Roundtable on Skin Failure</h3><p>Certificate of Completion. Free with PAWSIC membership.</p><div class="v2-resource-links"><a href="https://memberships.pawsic.org/courses/virtual-roundtable-on-skin-failure/" class="v2-resource-access">Open course</a></div></div>
+<div class="v2-resource-card" data-category="free-courses"><span class="v2-resource-tag tag-study">Free Course</span><h3>End-of-Life Skin and Wound Changes, and Changes to the MDS Section M</h3><p>Certificate of Completion. Free with PAWSIC membership.</p><div class="v2-resource-links"><a href="https://memberships.pawsic.org/courses/end-of-life-skin-and-wound-changes-webinar-changes-to-the-mds-section-m-effective-october-1-2023-are-you-and-your-facility-up-to-speed/" class="v2-resource-access">Open course</a></div></div>
+<div class="v2-resource-card" data-category="free-courses"><span class="v2-resource-tag tag-study">Free Course</span><h3>End-of-Life Skin and Wound Changes, Part&nbsp;2</h3><p>Certificate of Completion. Free with PAWSIC membership.</p><div class="v2-resource-links"><a href="https://memberships.pawsic.org/courses/end-of-life-skin-wound-changes-webinar-part-2/" class="v2-resource-access">Open course</a></div></div>
+<div class="v2-resource-card" data-category="free-courses"><span class="v2-resource-tag tag-study">Free Course</span><h3>Wound Basics 101</h3><p>Certificate of Completion. Free with PAWSIC membership.</p><div class="v2-resource-links"><a href="/wound-basics-101/" class="v2-resource-access">Open course</a></div></div>
+<div class="v2-resource-card" data-category="free-courses"><span class="v2-resource-tag tag-study">Free Course</span><h3>Lymphatic Health: Why Recognizing and Treating Lymphedema Matters</h3><p>Certificate of Completion. Free with PAWSIC membership.</p><div class="v2-resource-links"><a href="/lymphatic-health-lymphedema/" class="v2-resource-access">Open course</a></div></div>
+<div class="v2-resource-card" data-category="free-courses"><span class="v2-resource-tag tag-study">Free Course</span><h3>Rehab&rsquo;s Role in the DFU Journey</h3><p>Certificate of Completion. Free with PAWSIC membership.</p><div class="v2-resource-links"><a href="https://memberships.pawsic.org/courses/rehabs-role-in-dfu-journey/" class="v2-resource-access">Open course</a></div></div>
+<div class="v2-resource-card" data-category="free-courses"><span class="v2-resource-tag tag-study">Free Course</span><h3>The Frank and Lizzie Show Episodes</h3><p>Certificate of Completion. Free with PAWSIC membership.</p><div class="v2-resource-links"><a href="https://memberships.pawsic.org/courses/the-frank-and-lizzie-show-episodes/" class="v2-resource-access">Open course</a></div></div>
+<div class="v2-resource-card" data-category="free-courses"><span class="v2-resource-tag tag-study">Free Course</span><h3>Transitions of Wound Care: Ensuring Safe Continuity of Care Across the Continuum</h3><p>Certificate of Completion. Free with PAWSIC membership.</p><div class="v2-resource-links"><a href="/transitions-of-wound-care/" class="v2-resource-access">Open course</a></div></div>
+<div class="v2-resource-card" data-category="free-courses"><span class="v2-resource-tag tag-study">Free Course</span><h3>Wound Literacy and Patient Education: Advancing Understanding to Improve Outcomes</h3><p>Certificate of Completion. Free with PAWSIC membership.</p><div class="v2-resource-links"><a href="https://memberships.pawsic.org/courses/wound-literacy-and-patient-education-advancing-understanding-to-improve-outcomes/" class="v2-resource-access">Open course</a></div></div>
+<div class="v2-resource-card" data-category="free-courses"><span class="v2-resource-tag tag-study">Free Course</span><h3>The Interplay between Social Determinants of Health and Chronic Wounds</h3><p>Certificate of Completion. Free with PAWSIC membership.</p><div class="v2-resource-links"><a href="https://memberships.pawsic.org/courses/the-interplay-between-social-determinants-of-health-sdoh-chronic-wounds/" class="v2-resource-access">Open course</a></div></div>
+<div class="v2-resource-card" data-category="free-courses"><span class="v2-resource-tag tag-study">Free Course</span><h3>Transforming Wound Care: Guerilla Research Strategies for Real&#8209;World Solutions</h3><p>Certificate of Completion. Free with PAWSIC membership.</p><div class="v2-resource-links"><a href="https://memberships.pawsic.org/courses/transforming-wound-care-guerilla-research-strategies-for-real-world-solutions/" class="v2-resource-access">Open course</a></div></div>
+<div class="v2-resource-card" data-category="free-courses"><span class="v2-resource-tag tag-study">Free Course</span><h3>C.O.R.E.-Driven: Clinical and Compliance Workflow Strategies</h3><p>Certificate of Completion. Free with PAWSIC membership.</p><div class="v2-resource-links"><a href="https://memberships.pawsic.org/courses/c-o-r-e-driven-clinical-and-compliance-workflow-strategies/" class="v2-resource-access">Open course</a></div></div>
+<!-- ces-lib:end -->
             <div class="v2-resource-card" data-category="book">
               <span class="v2-resource-tag tag-about">Book</span>
               <h3>Chapter 1: The Call to Wound Prevention and Care</h3>
@@ -867,6 +844,80 @@
         </div>
       </div>
     </section>
+
+    <!-- ces:start --><section id="ce-courses" class="ces ces-short" aria-labelledby="ces-h">
+<style>
+.ces{background:#fff;padding:104px 0;color:#3d4a5c;font:400 1.125rem/1.6 Inter,sans-serif;scroll-margin-top:80px}
+.ces *{box-sizing:border-box}.ces p,.ces ul,.ces h2,.ces h3,.ces h4{margin:0;padding:0}.ces ul{list-style:none}
+.ces h2{font:400 clamp(2.25rem,4.2vw,3.5rem)/1.08 'DM Serif Display',Georgia,serif;letter-spacing:-.02em;color:#0c1f3f;max-width:16em;text-wrap:balance}
+.ces h2 em{color:#2b7cca}
+.ces-lead{max-width:36em;margin-top:16px!important;font-size:1.25rem}
+.ces a{color:#1a5494;text-underline-offset:3px}
+.ces a:focus-visible{outline:3px solid #2b7cca;outline-offset:3px;border-radius:4px}
+.ces-paths{display:grid;grid-template-columns:3fr 2fr;margin-top:40px;border-radius:16px;overflow:hidden}
+.ces-path{padding:32px;background:#eef5f8}
+.ces-path.is-prem{background:#0c1f3f;color:#d5dee8}
+.ces-who{font-weight:600}
+.ces-get{font:400 1.75rem/1.2 'DM Serif Display',Georgia,serif;color:#0c1f3f;margin-top:4px!important}
+.is-prem .ces-get{color:#fff}
+.ces-path .ces-btn{margin-top:24px}
+.ces .ces-btn{display:inline-block;font-weight:700;line-height:1.3;padding:16px 28px;border-radius:100px;text-decoration:none;background:#0c1f3f;color:#fff;transition:background .2s}
+.ces .ces-btn:hover{background:#1a5494}
+.ces .is-prem .ces-btn{background:#c9a84c;color:#0c1f3f}.ces .is-prem .ces-btn:hover{background:#e8d07a}
+.ces h3{font:700 1.375rem/1.3 Inter,sans-serif;letter-spacing:-.01em;color:#0c1f3f}
+.ces-sub{margin-top:72px!important;padding-bottom:16px!important;border-bottom:2px solid #0c1f3f}
+.ces-row{display:grid;grid-template-columns:136px minmax(0,1fr) auto;gap:32px;padding:32px 0;border-bottom:1px solid #d5dee8;align-items:start}
+.ces-n{font:400 5rem/.85 'DM Serif Display',Georgia,serif;letter-spacing:-.03em;color:#2b7cca}
+.ces-u{font-weight:600;color:#0c1f3f;margin-top:12px!important;white-space:nowrap}
+.ces-row h4{font:700 1.25rem/1.35 Inter,sans-serif;color:#0c1f3f;text-wrap:balance;max-width:32em}
+.ces-row p.ces-d{margin-top:8px;max-width:40em}
+.ces-new{color:#8a6d1f;font-weight:700}
+.ces .ces-line{display:inline-block;font-weight:700;line-height:1.3;padding:14px 24px;border:2px solid #0c1f3f;border-radius:100px;color:#0c1f3f;text-decoration:none;white-space:nowrap}
+.ces .ces-line:hover{background:#eef5f8}
+.ces-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:32px}
+.ces-groups h4{font:400 1.5rem/1.2 'DM Serif Display',Georgia,serif;color:#2b7cca}
+.ces-groups li{border-top:1px solid #d5dee8}.ces-groups li:first-child{border-top:0}
+.ces-groups li a{display:block;text-wrap:pretty;padding:16px 0;font-weight:600;line-height:1.45;color:#0c1f3f;text-decoration:none}
+.ces-groups li a:hover{color:#1a5494;text-decoration:underline}
+.ces-team{margin-top:56px!important;padding-top:32px!important;border-top:1px solid #d5dee8;max-width:none}
+.ces-team strong{color:#0c1f3f}
+.ces-short{padding:88px 0;background:#eef5f8}
+.ces-short .ces-two{display:grid;grid-template-columns:minmax(0,1fr) 416px;gap:72px;align-items:start}
+.ces-short h2{font-size:clamp(2.375rem,4.2vw,3.75rem)}
+.ces-list{margin-top:40px;border-top:2px solid #0c1f3f}
+.ces-fine{margin-top:12px!important}
+.ces-offer{background:#0c1f3f;color:#d5dee8;border-radius:16px;padding:40px}
+.ces-price{font:400 4.5rem/1 'DM Serif Display',Georgia,serif;letter-spacing:-.02em;color:#fff;margin-top:8px!important}
+.ces-price span{font:400 1.125rem/1 Inter,sans-serif;letter-spacing:0;color:#d5dee8}
+.ces-month{font-weight:700;color:#e8d07a;font-size:1.25rem;margin-top:12px!important}
+.ces-offer ul{margin-top:24px}
+.ces-offer li{position:relative;padding-left:28px;margin-top:12px;color:#fff}
+.ces-offer li:before{content:"";position:absolute;left:4px;top:.4em;width:6px;height:12px;border:solid #38b6ff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.ces-cmp{margin-top:24px!important}
+.ces .ces-offer .ces-btn{display:block;text-align:center;margin-top:24px;background:#c9a84c;color:#0c1f3f}.ces .ces-offer .ces-btn:hover{background:#e8d07a}
+.ces-short .ces-row{grid-template-columns:128px minmax(0,1fr)}
+.ces-short .ces-row:last-child{border-bottom:0;padding-bottom:0}
+.ces-short .ces-row h4 a{color:inherit;text-decoration:none}.ces-short .ces-row h4 a:hover{text-decoration:underline}
+.ces-short .ces-n{font-size:3.5rem;color:#0c1f3f}
+.ces .ces-due{font-weight:700;color:#0c1f3f}
+.ces .ces-row h4 a,.ces-team a,.ces-jump a{text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:4px}
+.ces-jump{display:none;margin-top:16px!important;font-weight:700}.ces-jump a{display:inline-block;padding:4px 0}.ces-team a{padding:12px 0}
+@media(max-width:960px){.ces-jump{display:block}.ces-jump a{padding:12px 0}.ces-groups{grid-template-columns:1fr;gap:40px}.ces-short .ces-two{grid-template-columns:1fr;gap:48px}.ces-row{grid-template-columns:120px minmax(0,1fr)}.ces-row>.ces-line{grid-column:2;justify-self:start}}
+@media(max-width:640px){.ces-offer{padding:32px 24px}.ces,.ces-short{padding:64px 0}.ces-paths{grid-template-columns:1fr}.ces-path{padding:24px}.ces-row,.ces-short .ces-row{grid-template-columns:1fr;gap:16px}.ces-num{display:flex;align-items:flex-end;gap:12px}.ces-n{font-size:4rem}.ces-u{margin:0 0 2px!important}.ces-row>.ces-line{grid-column:1;justify-self:stretch}.ces .ces-btn,.ces .ces-line{display:block;text-align:center}.ces-sub{margin-top:56px!important}}
+</style>
+<div class="container"><div class="ces-two">
+<div><h2 id="ces-h">Earn 7 CE contact hours <em>with Premium</em></h2>
+<p class="ces-lead">Both CE courses are included in your membership. Learn at your own pace and finish with a CE certificate.</p>
+<p class="ces-jump"><a href="https://memberships.pawsic.org/register/premium/">Start my free month</a></p>
+<div class="ces-list"><div class="ces-row"><div class="ces-num"><p class="ces-n">1</p><p class="ces-u">contact hour</p></div><div><h4><a href="https://memberships.pawsic.org/10-step-framework-premium/">The PAWSIC 10 Step Framework to Optimize Skin Health and Pressure Prevention in PAC</a></h4><p class="ces-d"><span class="ces-new">New.</span> About 1 hour. Watch, listen, or read the slides.</p><p class="ces-d">Nurses: 1 contact hour. Provider approved by the California Board of Registered Nursing, Provider Number CEP 18282.</p></div></div><div class="ces-row"><div class="ces-num"><p class="ces-n">6</p><p class="ces-u">contact hours</p></div><div><h4><a href="https://memberships.pawsic.org/courses/person-centered-wound-care-post-acute/">Person-Centered Wound Care in the Post-Acute Environment</a></h4><p class="ces-d">Six parts, on demand.</p><p class="ces-d ces-due">Earn credit by February 20, 2027.</p><p class="ces-d">Nurses: 6 contact hours. Physicians: up to 6 <em>AMA PRA Category 1 Credits</em>&trade;. Accredited through CineMed.</p></div></div></div></div>
+<div class="ces-offer"><p class="ces-who">PAWSIC Premium</p><p class="ces-price">$150 <span>a year</span></p><p class="ces-month">Your first month is free.</p>
+<ul><li>Both CE courses included</li><li>Every new CE course we add</li><li>QAPI Workshop for $199, not $349</li><li>The full QAPI Toolkit</li></ul>
+<p class="ces-cmp">The Person-Centered course costs $250 on its own.</p>
+<a class="ces-btn" href="https://memberships.pawsic.org/register/premium/">Start my free month</a><p class="ces-fine">After your free month, it is $150 a year.</p></div>
+</div>
+<p class="ces-team"><strong>Not ready for Premium?</strong> <a href="https://memberships.pawsic.org/register/free/">Join free</a> to take 14 more courses. They come with a Certificate of Completion, not CE credit. <a href="/programs/#course-library">See all courses</a></p>
+</div>
+</section><!-- ces:end -->
 
     <!-- ===== CTA BANNER ===== -->
     <section class="section section-warm">
