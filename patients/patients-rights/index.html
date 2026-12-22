@@ -50,6 +50,7 @@
     .pr-btn{display:block;width:100%;font:inherit;font-size:1.25rem;font-weight:700;color:#fff;background:#1A5494;border:0;border-radius:10px;min-height:64px;padding:12px 20px;cursor:pointer}
     .pr-btn:hover{background:#0C1F3F}.pr-btn:focus-visible{outline:3px solid #38B6FF;outline-offset:3px}.pr-btn[aria-busy=true]{background:#4b6a90}
     .pr-form .s{font-size:1.1rem;line-height:1.5;color:#0C1F3F;margin:16px 0 0}.pr-form .s a{color:#1A5494;text-decoration:underline}
+    .pr-mem{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:0 0 28px;padding:0 0 26px;border-bottom:1px solid #C9D6E3}.pr-mem p{margin:0;font-weight:700}.pr-mem a{flex:1 1 230px;display:flex;align-items:center;justify-content:center;min-height:54px;padding:10px 18px;border:2px solid #1A5494;border-radius:10px;color:#1A5494;font-weight:700;text-align:center;text-decoration:none}.pr-mem a:hover{background:#EEF5F8}.pr-mem a:focus-visible{outline:3px solid #38B6FF;outline-offset:3px}
     .pr-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
     .pr section{padding:88px 0}.pr section h2{font-size:clamp(2.1rem,3.8vw,3.1rem);margin:0 0 16px;color:#0C1F3F}
     .pr-sub{max-width:36em;margin:0 0 44px;color:#2E3B4E;font-size:1.2rem}
@@ -183,7 +184,8 @@
         <p class="lead">You can ask why. You can say no. You can ask for pain relief. Watch, listen to, or print your 8 rights, in plain words.</p>
       </div>
       <form class="pr-form" id="start" method="post" action="https://memberships.pawsic.org/patients-rights/">
-        <h2>Get your free rights page</h2>
+        <div class="pr-mem"><p>Already a member?</p><a href="https://memberships.pawsic.org/patients-rights/">Sign in and open my page</a></div>
+        <h2>New here? Join free</h2>
         <input type="hidden" name="pr_action" value="join">
         <div class="pr-two"><div><label for="pr-n">First name</label>
         <input type="text" id="pr-n" name="pr_first" autocomplete="given-name" maxlength="40" required></div>
@@ -199,7 +201,7 @@
         <label class="ck"><input type="checkbox" name="pr_agree" value="1" required><span>I agree to PAWSIC’s <a href="/privacy-policy/" target="_blank" rel="noopener">privacy policy</a></span></label>
         <div class="pr-hp" aria-hidden="true"><label for="pr-w">Leave this empty</label><input type="text" id="pr-w" name="pr_website" tabindex="-1" autocomplete="off"></div>
         <button class="pr-btn" type="submit">Join free and open my page</button>
-        <p class="s">Always free for patients and families. No card needed. Already a member? Use your PAWSIC email and password, or <a href="https://memberships.pawsic.org/patients-rights/">sign in here</a>.</p>
+        <p class="s">Always free for patients and families. No card needed.</p>
       </form>
       <div class="pr-pics"><img src="/patients/patients-rights/img/video.jpg" alt="Video: Before treatment starts, ask why" width="720" height="900" loading="lazy"><img src="/patients/patients-rights/img/one-page.jpg" alt="One page picture guide showing all 8 rights" width="720" height="932" loading="lazy"></div>
     </div></div>
