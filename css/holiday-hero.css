@@ -29,7 +29,7 @@
 @media(min-width:1100px) and (max-width:1279px){.hh-copy{max-width:416px}}
 /* phones and tablets: the cozy scene comes first, then the words */
 @media(max-width:1099px){
-  .hh{--iw:max(900px,150vw);--sh:clamp(312px,58vw,560px);display:block;min-height:0;padding:calc(var(--sh) - 16px) 0 40px}
+  .hh{--iw:max(900px,150vw);--sh:clamp(362px,58vw + 50px,610px);display:block;min-height:0;padding:calc(var(--sh) - 16px) 0 40px}
   .hh-scene{bottom:auto;height:var(--sh);-webkit-mask-image:linear-gradient(#000 calc(100% - 88px),#0000);mask-image:linear-gradient(#000 calc(100% - 88px),#0000)}
   .hh-photo{right:auto;left:calc(50% - .66*var(--iw));bottom:calc(56px - .1766*var(--iw))}
   .hh-scrim{display:none}
@@ -39,3 +39,18 @@
 }
 @media(max-width:560px){.hh h1{font-size:37px;margin-bottom:16px}.hh-sub{font-size:16px;line-height:1.55;margin-bottom:20px;text-wrap:pretty}.hh-join{width:100%}.hh-actions{gap:8px}}
 @media(prefers-reduced-motion:reduce){.hh-in{animation:none}.hh-globe{transition:none}}
+/* tap the globe: the door opens and a gift card for patients and caregivers comes out */
+.hh-cue{position:absolute;z-index:4;transform:translate(-50%,-100%);display:none;white-space:nowrap;background:#fff;color:#0c1f3f;font-weight:700;font-size:17px;line-height:1.2;padding:12px 20px;border-radius:999px;pointer-events:none;box-shadow:0 6px 24px rgba(3,8,18,.45);animation:hhBob 2.4s ease-in-out infinite}
+.hh-cue::after{content:'';position:absolute;left:50%;bottom:-7px;width:16px;height:16px;margin-left:-8px;background:#fff;transform:rotate(45deg);border-radius:2px}
+.hh.is-live .hh-cue{display:block}.hh.is-open .hh-cue,.hh.is-opening .hh-cue{display:none}
+.hh-gift{position:absolute;z-index:5;width:340px;box-sizing:border-box;background:#fffdf6;color:#0c1f3f;border-radius:16px;padding:28px 24px 24px;text-align:center;box-shadow:0 0 0 3px #c9a84c,0 16px 48px rgba(3,8,18,.6),0 0 90px rgba(255,190,90,.5);transform:translate(-50%,-50%) scale(.08);opacity:0;visibility:hidden;transition:transform .7s cubic-bezier(.2,1.2,.35,1),opacity .3s,visibility 0s .7s}
+.hh.is-open .hh-gift{transform:translate(-50%,-50%);opacity:1;visibility:visible;transition-delay:0s}
+.hh-gift h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:28px;line-height:1.12;letter-spacing:-.01em;color:#0c1f3f;margin:0 0 8px}
+.hh-gift p{font-size:17px;line-height:1.45;color:#2d3748;margin:0 0 20px}
+.hh-gift a{display:block;background:#1a5494;color:#fff;font-weight:700;font-size:17px;line-height:1.25;padding:14px 16px;border-radius:8px;text-decoration:none}
+.hh-gift a:hover{background:#0c1f3f;color:#fff}
+.hh .hh-gift a:focus-visible,.hh .hh-gift button:focus-visible{outline-color:#1a5494}
+.hh-gift button{position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;background:none;color:#0c1f3f;font-size:26px;line-height:1;cursor:pointer}
+@media(max-width:560px){.hh-cue{font-size:16px;padding:9px 16px}.hh-gift{width:min(328px,100vw - 32px);padding:24px 20px 20px}.hh-gift a{font-size:16px;padding:14px 8px}.hh-gift h2{font-size:24px;padding:0 16px}.hh-gift p{font-size:16px;margin-bottom:14px}}
+@media(prefers-reduced-motion:reduce){.hh-cue{animation:none}.hh-gift{transition:none}}
+@keyframes hhBob{50%{margin-top:-6px}}
