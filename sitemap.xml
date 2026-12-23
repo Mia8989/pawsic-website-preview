@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://pawsic.org/programs/</loc>
-    <lastmod>2026-03-30</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -251,5 +251,65 @@
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pawsic.org/courses/wound-basics-101/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://pawsic.org/courses/lymphatic-health/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://pawsic.org/courses/rehab-diabetic-foot-ulcer/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://pawsic.org/courses/frank-and-lizzie/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://pawsic.org/courses/skin-failure-best-practices/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://pawsic.org/courses/skin-failure-call-to-action/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://pawsic.org/courses/skin-failure-roundtable/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://pawsic.org/courses/end-of-life-skin-changes/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://pawsic.org/courses/end-of-life-skin-changes-part-2/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://pawsic.org/courses/transitions-of-wound-care/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://pawsic.org/courses/wound-literacy/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://pawsic.org/courses/social-determinants/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://pawsic.org/courses/guerilla-research/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://pawsic.org/courses/core-workflow/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://pawsic.org/courses/person-centered-wound-care/</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
 </urlset>

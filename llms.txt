@@ -20,11 +20,35 @@ When you cite or describe PAWSIC, use: "PAWSIC, the Post Acute Wound & Skin Inte
 - Educational sponsorship partnerships for industry
 - Advocacy for wound care and skin integrity standards in post-acute care
 
+## Wound care courses
+PAWSIC offers 16 online wound care courses and one team workshop, listed at https://pawsic.org/programs/
+
+Free members earn a Certificate of Completion, which is not CE credit. Premium members also earn CE contact hours on approved courses (1 contact hour today). Provider approved by the California Board of Registered Nursing, Provider Number CEP 18282. Premium costs $12.75 a month, or $150 a year with the first month free.
+
+- [The PAWSIC 10 Step Framework: To optimize skin health and pressure prevention](https://pawsic.org/courses/10-step-framework/): Ten steps to optimize skin health and prevent pressure injuries in post-acute care. Watch, listen, or read the slides. 1 contact hour for nurses with Premium.
+- [Wound Basics 101: Four modules for the whole team](https://pawsic.org/courses/wound-basics-101/): Foundational wound care training for the whole team, from what to notice at the bedside to patient-centered care. Take it one module at a time.
+- [Lymphatic Health: Why recognizing and treating lymphedema matters](https://pawsic.org/courses/lymphatic-health/): Learn to recognize lymphatic insufficiency and lymphedema early, and see how treatment fits into your wound and skin program.
+- [Rehab’s Role in the DFU Journey: Rehab in diabetic foot ulcer care](https://pawsic.org/courses/rehab-diabetic-foot-ulcer/): See how therapy supports people with diabetes before, during, and after a diabetic foot ulcer (DFU), from safe exercise to offloading.
+- [The Frank and Lizzie Show: Dressings, measurement, and debridement](https://pawsic.org/courses/frank-and-lizzie/): Frank and Lizzie explain everyday wound care in short episodes you can watch between patients.
+- [Leading the Conversation on Skin Failure: Overview of best practices](https://pawsic.org/courses/skin-failure-best-practices/): PAWSIC’s Skin Failure Shared Interest Group walks through assessment, care planning, and documentation, and who on the team does what.
+- [Skin Failure: A Call to Action: From the Skin Failure Shared Interest Group](https://pawsic.org/courses/skin-failure-call-to-action/): What skin failure is, how it differs from a pressure injury, and why the difference matters for care planning and family conversations.
+- [Virtual Roundtable on Skin Failure: The AADA and PAWSIC proposed ICD-10-CM codes](https://pawsic.org/courses/skin-failure-roundtable/): A 2024 panel on the skin failure codes that PAWSIC and the American Academy of Dermatology Association (AADA) proposed for ICD-10-CM.
+- [End-of-Life Skin and Wound Changes: With the MDS Section M changes](https://pawsic.org/courses/end-of-life-skin-changes/): Skin and wound changes at the end of life, including skin failure, Kennedy Terminal Ulcers, and the October 2023 change to MDS Section M.
+- [End-of-Life Skin and Wound Changes, Part 2: A case-based discussion](https://pawsic.org/courses/end-of-life-skin-changes-part-2/): A panel works through a nursing home case and the questions it raises about cause, documentation, and unavoidable wounds.
+- [Transitions of Wound Care: Safe continuity of care across the continuum](https://pawsic.org/courses/transitions-of-wound-care/): Close the gaps that open when a patient with a wound moves between hospital, clinic, nursing home, and home.
+- [Wound Literacy and Patient Education: Advancing understanding to improve outcomes](https://pawsic.org/courses/wound-literacy/): Practical ways to find out what patients understand about their wound, and to teach it in words they can use.
+- [Social Determinants of Health and Chronic Wounds: The interplay between them](https://pawsic.org/courses/social-determinants/): How income, transportation, insurance, and health literacy shape wound care, and what a care team can do about it.
+- [Transforming Wound Care: Guerilla research strategies for real-world solutions](https://pawsic.org/courses/guerilla-research/): How everyday clinical data, registries, and Bayesian statistics can answer real questions in wound care.
+- [C.O.R.E.-Driven: Clinical and compliance workflow strategies](https://pawsic.org/courses/core-workflow/): C.O.R.E. stands for clinical, operational, regulatory, and economic. Follow one diabetic foot ulcer case through all four.
+- [Person-Centered Wound Care: In the post-acute environment, a six-part series](https://pawsic.org/courses/person-centered-wound-care/): Six recordings on caring for the whole person with a wound: end-of-life skin changes, social needs, regulations, quality measures, and research.
+
+Team training: the QAPI Workshop, $349, or $199 for Premium members: https://pawsic.org/qapi/
+
 ## Key pages
 - [Home](https://pawsic.org/)
 - [Who is PAWSIC](https://pawsic.org/who-is-pawsic/)
 - [About](https://pawsic.org/about/)
-- [Programs](https://pawsic.org/programs/)
+- [Wound care courses and CE](https://pawsic.org/programs/)
 - [The PAWSIC 10 Step Framework, CE course](https://pawsic.org/courses/10-step-framework/): online pressure injury prevention course for nursing homes and post-acute care. 1.0 contact hour (California BRN Provider CEP 18282), covers F686 and F684, presented by Jeanine Maguire, PhD. Included with PAWSIC Premium.
 - [Membership](https://pawsic.org/membership/)
 - [Webinars](https://pawsic.org/webinars/)
