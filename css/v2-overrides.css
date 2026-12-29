@@ -445,6 +445,8 @@
 .v2-partners-grid .v2-sponsor-logo:nth-child(8) img { max-height: 46px; max-width: 195px; }  /* Long Term Care RISE -- Penn Medicine | Temple Health */
 .v2-partners-grid .v2-sponsor-logo:nth-child(9) img { max-height: 36px; max-width: 110px; }  /* South Central LTC RISE (source has very bold dense text -- needs smaller display) */
 .v2-partners-grid .v2-sponsor-logo:nth-child(10) img { max-height: 45px; max-width: 145px; }  /* Penn State College of Medicine */
+.v2-partners-grid .v2-sponsor-logo.v2-logo-abm { height: auto; }  /* AHCA/NCAL Associate Business Member (square badge with small text, needs more height) */
+.v2-partners-grid .v2-sponsor-logo.v2-logo-abm img { max-height: 110px; max-width: 113px; }
 .v2-sponsors-grid .v2-sponsor-logo:nth-child(9) img { transform: scale(1.85); } /* WoundVision */
 .v2-sponsors-grid .v2-sponsor-logo:nth-child(13) { max-width: 160px !important; width: 160px !important; } /* GreenTec */
 .v2-sponsors-grid .v2-sponsor-logo:nth-child(13) img { width: 160px !important; max-width: none !important; max-height: none !important; height: auto; } /* GreenTec */
